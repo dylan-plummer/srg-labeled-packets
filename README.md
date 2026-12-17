@@ -1,6 +1,8 @@
 # Strongly regular graphs with parameters (153,56,19,21), (351,110,37,33), (736,195,50,52) and (1225,264,63,55) from labeled packets
 
-Graphs, code and a preprint ([`note/packets.pdf`](note/packets.pdf)) by Dylan Plummer. Draft of 17 December 2026.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362297.svg)](https://doi.org/10.5281/zenodo.25362297)
+
+Graphs, code and a preprint ([`note/packets.pdf`](note/packets.pdf)) by Dylan Plummer. Version 1.0, 17 December 2026. Archived at [doi:10.5281/zenodo.25362297](https://doi.org/10.5281/zenodo.25362297).
 
 ## Results
 

@@ -33,7 +33,7 @@
 \author{Dylan Plummer}
 \address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
 \email{dylan.plummer@case.edu}
-\date{Draft, 17 December 2026}
+\date{Version 1.0, 17 December 2026}
 
 \subjclass[2020]{05E30, 05B05, 05B15, 51E12}
 \keywords{strongly regular graph, generalized quadrangle, generalized Hadamard matrix, group divisible design, partial geometry}
@@ -595,7 +595,7 @@ The existence of $pg(8,6,3)$, $pg(15,12,4)$ and $pg(24,10,5)$ remains open. In o
 
 \section*{Data and verification}
 
-The repository \url{https://github.com/dylan-plummer/srg-labeled-packets} contains the eighteen graph files (orders $153$, $351$, $736$ and $1225$, two graphs each, the graph of order $2425$, and all complements) in \texttt{graphs/}; the four original construction packages with their programs, proofs and recorded outputs in \texttt{construct/}; and independent checks in \texttt{verify/}, written from the text without code from \texttt{construct/}:
+The repository \url{https://github.com/dylan-plummer/srg-labeled-packets}, archived at \url{https://doi.org/10.5281/zenodo.25362297}, contains the eighteen graph files (orders $153$, $351$, $736$ and $1225$, two graphs each, the graph of order $2425$, and all complements) in \texttt{graphs/}; the four original construction packages with their programs, proofs and recorded outputs in \texttt{construct/}; and independent checks in \texttt{verify/}, written from the text without code from \texttt{construct/}:
 \begin{itemize}
 \item \texttt{construction.py} implements the coordinate model of Section~\ref{sec:model}, and \texttt{rebuild.py} rebuilds the ten graph files of orders $153$, $736$ and $2425$ bit for bit and checks their parameters;
 \item \texttt{gq\_family.py} implements Construction~\ref{con:clique} with arbitrary strongly regular $S$, packet partitions, designs and labels, checks Theorem~\ref{thm:clique-proof} on $W(2)$, $W(3)$, $Q(4,3)$, $H(3,4)$ and grids, confirms that $H(3,4)$ has no spread, and compares random members of order $1225$;
