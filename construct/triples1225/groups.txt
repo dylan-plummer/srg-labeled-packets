@@ -1,0 +1,9 @@
+srg1225_264_63_55.g6 5537494e7a2486c61c9fb833c9fa09be26f7a045657951529750ef07c97deffb
+  Edge types 30423 initial vertex classes 265 stable classes 265
+  Class of vertex 25 [25, 26, 27, 28, 29] classes after individualizing 25 1225
+  Full group cyclic of order five.
+srg1225_264_63_55_twist.g6 58d9db03c10cfde4cead6567745c1f8b6654ab1f39be1874fd420f50efae523d
+  Edge types 113376 initial vertex classes 1165 stable classes 1225
+  Class of vertex 25 [25] classes after individualizing 25 1225
+  Full group trivial.
+The graphs are nonisomorphic.

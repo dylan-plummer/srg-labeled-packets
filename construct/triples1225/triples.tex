@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{152F49}
+\definecolor{teal}{HTML}{066A62}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\hfill{\sffamily 17 December 2026}\par
+{\bfseries\Large\color{navy}#2}\par\smallskip}
+\begin{document}
+\titleline{01 \quad / \quad CONSTRUCTION}{Strongly regular graphs with parameters $(1225,264,63,55)$}
+
+\textbf{Theorem.} There exists a strongly regular graph with parameters $(1225,264,63,55)$. The construction below gives at least two isomorphism classes. No graph obtained here is the point graph of a partial geometry $pg(24,10,5)$.
+
+The \href{https://aeb.win.tue.nl/graphs/srg/srgtab1201-1250.html}{Brouwer table for 1201--1250 vertices} lists the pair of complementary parameter sets, including $(1225,960,750,760)$, as open at the date above. The existence proof uses three small ingredients and direct counts. Only the distinction between the two supplied examples uses computation.
+
+\hd{Six copies sharing a clique}
+Take the 45 isotropic points in projective $3$-space over $\F_4$ for the Hermitian form
+\[
+ h(x,y)=\sum_{i=1}^4 x_i y_i^2.
+\]
+Join distinct orthogonal points. Their graph $D$ is the point graph of the Hermitian generalized quadrangle of order $(4,2)$. Indeed, a nonzero vector is isotropic exactly when its support has even size, giving $(6\cdot 3^2+3^4)/3=45$ points. At each point $x$, the nondegenerate Hermitian plane $x^\perp/x$ has three isotropic directions. Each gives a line of five points through $x$. Adjacent points span a totally isotropic plane equal to its orthogonal complement. Nonadjacent points span a nondegenerate plane, whose orthogonal complement has three isotropic directions. Thus $D$ has parameters $(45,12,3,3)$.
+
+Fix a line $L$, for instance the projective points of $\{(a,a,b,b)\}$. A point outside $L$ is orthogonal to exactly one point of $L$, since $L^\perp=L$ in vector notation.
+
+Let $Q=\F_5^2$ be a clique. For each of its six parallel classes $g$ take a new group $G_g$ of 200 vertices. On $Q\cup G_g$ replace each point of $D$ by a clique of five vertices, joining two cliques completely when their points are adjacent in $D$. Use the five lines of parallel class $g$ as the five cliques over $L$. The other 40 cliques are called the \emph{cells} of $G_g$. These prescriptions agree on $Q$.
+
+\hd{A schedule for triples of packets}
+In each group partition its 40 cells into four packets of ten cells. We need triples of packets in which every pair from different groups occurs exactly once, and no pair from the same group occurs.
+
+Translate $\{0,1,4\}$ and $\{0,2,7\}$ modulo 13. Their ordered differences cover every nonzero residue exactly once, so the translates form a Steiner triple system. The six triples through zero pair up the other 12 points. Delete zero and these triples. Double each remaining point, identifying the four copies of the two points of each pair with the four packets of a group. Replace every surviving triple $\{x,y,z\}$ by
+\[
+ \{(x,i),(y,j),(z,i+j)\},\qquad i,j\in\F_2.
+\]
+This covers precisely the required pairs. There are 80 triples and each packet belongs to ten of them, since it must meet 20 packets in other groups. In particular, two packets in different groups have a unique third packet completing their triple.
+
+\newpage
+\titleline{02 \quad / \quad PROOF}{How triples control common neighbors}
+\hd{Labels on a packet}
+Index the ten cells of a packet by $(a,y)\in\{1,2\}\times\F_5$ and the vertices within a cell by $b\in\F_5$. Assign the ten triples through the packet bijectively to the ten rows of the following table over $\F_5$, independently at each packet.
+\[
+ H_{(0,x),(a,y)}=xy-\frac{x^2}{4a},\qquad
+ H_{(1,x),(a,y)}=a(y+x/2)^2,\qquad x\in\F_5 .
+\]
+In a triple assigned row $r$ give vertex $(a,y,b)$ the label $b+H_{r,(a,y)}$. One may apply any permutation of the five labels independently at each incidence of a packet with a triple. Between two packets in a triple join vertices exactly when their labels agree.
+
+Every difference of distinct rows takes each value twice. Within either half of the table the difference is linear in $y$ with nonzero slope for each $a$. Between the halves it has the form
+\[
+ H_{(1,u),(a,y)}-H_{(0,x),(a,y)}
+       =a\left(y+\frac u2-\frac{x}{2a}\right)^2+\frac{ux}2 .
+\]
+The multipliers 1 and 2 represent the two square classes. Column differences have the same balance. Indeed $(\zeta^{H_{ij}})$, for a primitive fifth root $\zeta$, has orthogonal rows and hence orthogonal columns. A vanishing sum of ten fifth roots contains each root twice by the minimal polynomial of $\zeta$.
+
+Each label occurs once per cell. Thus a vertex has ten neighbors in each packet outside its group. For distinct triples through a packet, each ordered pair of prescribed labels occurs on exactly two vertices by row balance. Two vertices in different cells of a packet agree in exactly two of its triples by column balance. Both properties survive the independent label permutations.
+
+\hd{Counting closed neighborhoods}
+Write $N[v]$ for a vertex together with its neighbors. Each vertex of $Q$ sees $25+6\cdot40=265$ vertices including itself. Each ordinary vertex sees $13\cdot5+20\cdot10=265$. We claim that for distinct $v,w$, with $e$ their adjacency indicator,
+\[
+                       |N[v]\cap N[w]|=55+10e.
+\]
+\textbf{Both in $Q$.} The pair shares a line in exactly one direction. This contributes 40 ordinary vertices in addition to the 25 in $Q$.
+
+\textbf{One in $Q$, one in $G_g$.} In $Q\cup G_g$ the two projected points are distinct, contributing $5(3+2e)$. Each of the other five groups contributes one vertex in each of eight cells adjacent to the point of $Q$, giving another 40.
+
+\textbf{Both in $G_g$.} Cell mates have the same 65 local vertices and no common external neighbor. Different cells contribute $5(3+2e)$ locally. In different packets the vertices prescribe labels from distinct triples at each of 20 outside packets, giving $20\cdot2$. In one packet they agree in two triples, giving $2\cdot2\cdot10$.
+
+\textbf{In different groups.} Their lines in $Q$ meet once. Each home group gives 12, one per local ordinary cell in the closed neighborhood. Among the 16 other packets, the third packet of their unique triple contributes $10e$. The remaining 15 contribute two each. Thus the total is $1+24+30+10e$, as claimed. Removing the two endpoints when adjacent gives $\lambda=63$ and $\mu=55$.\hfill$\square$
+
+\newpage
+\titleline{03 \quad / \quad CONSEQUENCES}{Why the graphs are nongeometric}
+
+\hd{A line decomposition would force a spread}
+The parameters agree with those of the point graph of $pg(24,10,5)$. Such a geometry would partition the edges into cliques of size 25, one clique for each line. We show that even this partition is impossible.
+
+Fix one group $G_g$. Two vertices of a cell have no common neighbor outside $Q\cup G_g$, since each external vertex is adjacent to only one vertex per cell. Hence their putative line lies entirely in this local graph. Every clique in $D$ lies on a line if it contains an edge, since the common neighbors of its endpoints are exactly the other three points on their line. It follows that a local clique of size 25 must consist of the five entire cells over a line of $D$, counting the five parallel lines in $Q$ of direction $g$ as cells here.
+
+Consequently every one of the 40 ordinary cells determines a unique such line of $D$. The distinct lines obtained are pairwise disjoint, since a common point would give five shared vertices and hence a repeated edge. They cover all 40 ordinary points of $D$. Their union has size divisible by five, so it contains either none or all five points of $L$. Adding $L$ in the first case gives in both cases a spread of nine disjoint lines of $D$.
+
+\hd{A coordinate obstruction}
+Suppose two members of that spread are $U,V$ in vector notation. They are complementary totally isotropic planes, so in dual bases the Hermitian form is
+\[
+ h((x,y),(x',y'))=x^T\overline{y'}+y^T\overline{x'},\qquad
+ \overline{z}=z^2\quad(z\in\F_4).
+\]
+Every spread member other than $V$ is the graph of a map $x\mapsto Ax$ from $U$ to $V$. Total isotropy in characteristic two says that $A$ is Hermitian. Thus we would have eight matrices
+\[
+ A=\begin{pmatrix}a&b\\ \bar b&d\end{pmatrix},
+ \qquad a,d\in\F_2,\quad b\in\F_4 ,
+\]
+with all pairwise differences invertible. At fixed $b$ any two diagonal pairs $(a,d)$ must differ in both positions. Hence each $b$ occurs exactly twice, with a complementary pair of diagonals. There are only two such pairs. Two distinct values of $b$ therefore use the same pair. Choose opposite diagonals at those values. The difference has determinant $1-(b-b')^3=0$, a contradiction.\hfill$\square$
+
+\hd{Two reproducible examples}
+The file \texttt{build.py} fixes the orderings. The first graph uses the labels as written. The second transposes labels 0 and 1 at the first packet in the first triple only. The script \texttt{verify.py} reads the graph6 files independently and checks all 749,700 unordered pairs in each graph and each complement.
+
+For an isomorphism invariant, color each edge by the sorted list of degrees in the graph induced by its common neighbors. The examples have respectively 30,423 and 113,376 distinct edge colors. In particular they are nonisomorphic.
+
+The script \texttt{distinguish.py} colors vertices by the multisets of incident edge colors and refines by neighbor colors. The second graph becomes discrete. In the first graph vertex 25 lies in a class of size five, and giving it its own color makes refinement discrete. Its stabilizer is therefore trivial. Adding one to $b$ in every ordinary cell and fixing $Q$ gives an automorphism of order five, proving that the full group is $C_5$.
+\end{document}

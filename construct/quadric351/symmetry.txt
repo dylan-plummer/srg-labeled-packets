@@ -1,0 +1,5 @@
+igraph 1.0.0 NetworkX 3.6.1
+Base and complement agree with NetworkX.
+  Bliss group order 3
+Twist and complement agree with NetworkX.
+  Bliss group order 1

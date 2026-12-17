@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\definecolor{navy}{HTML}{142C44}
+\definecolor{teal}{HTML}{08685E}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Strongly regular graphs with parameters (351,110,37,33)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\hfill{\sffamily 17 December 2026}\par
+{\bfseries\Large\color{navy}#2}\par\smallskip}
+\begin{document}
+\titleline{01 \quad / \quad CONSTRUCTION}{Strongly regular graphs with parameters $(351,110,37,33)$}
+
+\textbf{Theorem.} There are more than $10^{102}$ pairwise nonisomorphic strongly regular graphs with parameters $(351,110,37,33)$. All graphs constructed here contain an intrinsically determined copy of the Brouwer--Haemers graph. In particular none is vertex-transitive.
+
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab351-400.html}{Brouwer's table} lists this parameter set and its complement $(351,240,162,168)$ as open at the date above. The existence proof ends on page 3. The lower bound uses only the construction and elementary counting.
+
+\hd{An elliptic quadric and its other 30 directions}
+Take $X=\F_3^4$ as the core of the graph. Write
+\[
+ Q(x)=x_1^2+x_2^2+x_3^2-x_4^2,\qquad
+ B(x,y)=x_1y_1+x_2y_2+x_3y_3-x_4y_4 .
+\]
+Join distinct $x,y$ when $Q(x-y)=0$. This is the \href{https://aeb.win.tue.nl/drg/graphs/Brouwer-Haemers.html}{Brouwer--Haemers graph}. Of the 81 vectors, 21 satisfy $Q=0$, including zero. Indeed, nine have $x_4=0$ and twelve have $x_4\ne0$. Thus ten projective directions are isotropic and thirty are nonisotropic.
+
+For each nonisotropic direction take a representative $a$ with first nonzero coordinate 1. For each $s\in\F_3$ add a \emph{cell} $C(a,s)$ consisting of three mutually adjacent vertices. The common set of core neighbors of the three vertices is the 27-point hyperplane
+\[
+                  X(a,s)=\{x\in X:a\cdot x=s\}.
+\]
+Here the dot product is the ordinary coordinate pairing. Reversing the last sign of $a$ converts it to the form $B$ and preserves $Q$. Different directions give hyperplanes intersecting in nine points. We now have $81+30\cdot3\cdot3=351$ vertices.
+
+\hd{Fifteen packets in five groups}
+Pair up the thirty directions arbitrarily. Each pair defines a \emph{packet} of six cells. Within a packet join the nine vertices of one direction completely to the nine of the other. The three cells of the same direction have no edges between them.
+
+Identify the packets bijectively with the nonzero vectors of $\F_4^2$, viewed also as $\F_2^4$. The five one-dimensional $\F_4$-subspaces, with zero deleted, partition them into five groups of three packets. There are no edges between distinct packets of one group.
+
+On the 15 packets use all binary projective lines $\{u,v,u+v\}$ except the five groups themselves. This gives 30 triples of packets. Each packet occurs in six triples and every pair from different groups is in a unique triple, since two distinct nonzero vectors determine a binary line. In particular, seen from one packet, its six triples pair up the twelve packets outside its group.
+
+\hd{What the triples must do}
+In each triple, each of its packets gives its vertices three labels, each used once per cell. Edges between those packets will mean equality of labels. The next page gives the labels and shows why the third packet of a triple makes the common-neighbor counts work.
+
+\newpage
+\titleline{02 \quad / \quad PROOF}{Three labels per cell}
+Order the six cells in each packet. Number the vertices in each cell by $b\in\F_3$. At each packet assign the six triples through it independently and bijectively to the rows of the matrix
+\[
+ H=\begin{pmatrix}
+ 0&0&0&0&0&0\\
+ 0&0&1&1&2&2\\
+ 0&1&0&2&1&2\\
+ 0&1&2&0&2&1\\
+ 0&2&1&2&0&1\\
+ 0&2&2&1&1&0
+ \end{pmatrix}.
+\]
+This is the exponent matrix of the order-six complex Hadamard matrix in \href{https://arxiv.org/pdf/math/0306134}{Tao's spectral set construction, p.~3}, up to ordering. Directly, the difference of any two distinct rows takes each value twice. The matrix is symmetric, so the same holds for columns.
+
+In a triple assigned row $r$ label vertex $b$ of cell $c$ by $b+H_{rc}$. One may independently negate the whole table at any packet, permute the numbering of each cell, and permute the output labels at each incidence of a packet and a triple. Join vertices of distinct packets in a triple exactly when their output labels agree.
+
+Two distinct triples through a packet prescribe any pair of labels on exactly two of its vertices, by row balance. Two vertices in different cells of the same packet agree in exactly two of its triples, by column balance. Cell mates never agree.
+
+\hd{Counts in the core}
+There is no totally isotropic plane of vector dimension two. Otherwise a basis starting with that plane would give a Gram matrix with blocks $0,D,D^T,E$ in reading order, of determinant $(\det D)^2$, contrary to the nonsquare determinant $-1$ of $B$.
+
+For $d\ne0$ the number of zeros of $Q$ in $d^\perp$ for $B$ is three when $Q(d)=0$, since all must lie on $\langle d\rangle$. Otherwise it is nine, since a nondegenerate ternary form in three variables diagonalizes with coefficients $\pm1$, and both sign patterns up to overall sign have nine zeros. The other two level sets of $B(d,\cdot)$ split the remaining zeros equally by negation. Thus a closed core neighborhood meets $X(a,s)$ in nine points if its center lies there, and six otherwise.
+
+Two distinct core points with difference $d$ have three or six common closed core neighbors according as they are adjacent or nonadjacent. Indeed after translation we want $Q(z)=0$ and $B(d,z)=Q(d)/2$. The number of nonisotropic directions $a$ with $a\cdot d=0$ is respectively $(27-3)/2=12$ or $(27-9)/2=9$, by the same count with the last sign reversed.
+
+\hd{Degrees}
+A core point has $21+30\cdot3=111$ vertices in its closed neighborhood. An outer vertex has $27$ in the core, $12$ in its packet and six in each of twelve outside packets, also giving 111.
+
+\newpage
+\titleline{03 \quad / \quad PROOF}{Counting intersections and recovering the core}
+For distinct vertices $v,w$ write $e$ for the adjacency indicator. We claim
+\[
+                  |N[v]\cap N[w]|=33+6e .
+\]
+\textbf{Two core points.} The core contributes three or six. There are three more vertices per common hyperplane, giving $3+3\cdot12=39$ or $6+3\cdot9=33$.
+
+\textbf{One core point and one outer vertex.} The core contributes $6+3e$. The packet contributes the three vertices in the other direction joined to the core point, and $3e$ in the original cell. Each of twelve outside packets contributes two, one for each direction. This gives $33+6e$.
+
+\textbf{Two cell mates.} Their 27 core and 12 local vertices agree. They share no outside neighbor.
+
+\textbf{Different cells of one packet.} In one direction there are no common core points and nine local vertices. In opposite directions there are nine core points and the six vertices in the two cells. In both cases there are $2\cdot2\cdot6=24$ more vertices from the two triples on which their labels agree.
+
+\textbf{Different packets of one group.} There are nine common core points. In each of the twelve outside packets the two vertices prescribe labels for different triples, giving two vertices there.
+
+\textbf{Different groups.} There are nine common core points. Each home packet contributes four, one per cell in the local closed neighborhood. Of the nine packets in the other three groups, the third packet in the unique common triple contributes $6e$. Each of the other eight contributes two. This totals $9+8+16+6e$.
+
+Removing the two endpoints in the adjacent case proves the parameters. Equivalently the adjacency matrix satisfies $A^2=77I+4A+33J$.\hfill$\square$
+
+\hd{Recognizing the 81 core vertices}
+Mark a triangle when the intersection of its three closed neighborhoods has size 39. Equivalently the three pairwise closed intersections coincide. Every cell is marked, as is every core triangle. Each core edge has one third core point, the third point of its affine line. Every hyperplane through the edge contains that line.
+
+No triangle with two core points and one outer vertex is marked, since the core portions of its pairwise intersections have sizes three and nine. With one core point $x$ and two outer vertices, cell mates give 27 instead of nine. Otherwise the outer directions are distinct. The nine core points in one hyperplane and $N[x]$ would then equal the intersection of both hyperplanes. Translating by $-x$ would give a totally isotropic plane.
+
+In an all-outer marked triangle a pair of cell mates forces the third vertex into that cell, since exactly that cell has their 27 core neighbors. Two opposite directions in one packet force the third vertex into that packet, since both full cells lie in the pairwise intersection. A triangle in one packet must contain cell mates. This leaves three packets in different groups, treated next.
+
+\newpage
+\titleline{04 \quad / \quad RECOVERY}{Which choices survive relabeling?}
+Suppose a marked triangle has vertices in packets $P,R,S$ of distinct groups. Within $P$, the vertices in $R$ and $S$ have at least four common neighbors, since the pair in $P,R$ has four common closed neighbors in $P$. Different triples at $P$ would give just two. Hence $P,R,S$ form a scheduled triple. The vertices in $R,S$ now have six common neighbors in $P$, still contradicting four.
+
+Thus every core point belongs to ten marked triangles, and each outer vertex belongs to one. This recovers $X$ and every outer cell intrinsically, proving nontransitivity.
+
+\hd{Reconstructing the schedule}
+A cell has its core hyperplane as its set of neighbors in $X$. Parallel hyperplanes recover the three cells of each direction. The complete joins between distinct cells recover the pairing of directions, since all edges across packets are matchings between cells or are absent. The groups are determined by the absence of edges between packets.
+
+For a packet $P$ and a packet $R$ outside its group, partition the vertices of $P$ by equality of their neighborhoods in $R$. These classes are exactly the three label classes at $P$ for the triple containing $P,R$. Two outside packets give the same partition precisely when they complete a triple with $P$. Indeed for different triples every two classes from the two partitions meet in two vertices. This recovers all 30 triples.
+
+\hd{Two bounds on isomorphisms}
+\textbf{On the core there are at most $233\,280$ possible maps.} A map of cores induced by an isomorphism permutes the 90 hyperplanes. In particular the preimages of the three levels of any coordinate form a parallel class from our list, since the four coordinate normals are nonisotropic. Each output coordinate is a linear functional followed by a permutation of $\F_3$, which is affine. Hence the whole map is affine with linear part $T$ preserving the zero cone.
+
+In fact $Q(Tx)=\eta Q(x)$ for $\eta=\pm1$. Substitution of $e_i\pm e_4$ for $1\le i\le3$ kills the three mixed coefficients with the fourth variable and makes the first three diagonal coefficients the negative of the fourth. Substitution of $(\pm1,\pm1,\pm1,0)$ kills the remaining mixed coefficients.
+
+For fixed $\eta$ the images of the four coordinate vectors form an orthogonal basis of norms $\eta,\eta,\eta,-\eta$. There are at most $30\cdot12\cdot2\cdot2$ possibilities. The first count follows by counting supports in $Q$. For each extendible prefix use a completion as coordinates. After division by $\eta$ the remaining form is successively of type $(1,1,-1)$, $(1,-1)$ and $(-1)$, giving the displayed counts. Including the two signs and 81 translations gives the stated bound.
+
+\textbf{On the packets there are at most 360 maps.} Adding the five groups to the triples recovers all binary lines, so a schedule permutation extended by fixing zero is additive. For an $\F_4$-basis $u,v$ there are $15\cdot12$ choices of images, since they belong to different groups. The images of $\omega u$ and $\omega v$, where $\omega^2=\omega+1$, must use the same multiplier $\omega$ or $\omega^2$ by considering $\omega(u+v)$. This determines the map on a binary basis.
+
+\newpage
+\titleline{05 \quad / \quad MULTIPLICITY}{Counting distinct graphs}
+Fix labeled positions for the 15 packets and two ordered positions for directions in each packet. Give each direction position three cells indexed by $s$, and each cell three vertices indexed by $b$. Order the packets, triples and cells once and for all. Use the following independent choices.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Assign the 30 normalized directions bijectively to their positions in $30!$ ways.
+\item In each packet choose a sign $\epsilon=\pm1$, a bijection from its six triples to the rows, and a permutation $\phi_c$ of $\F_3$ for each cell except the first, where $\phi_0$ is the identity. The preliminary label for row $r$ is $\phi_c(b)+\epsilon H_{rc}$.
+\item In each triple leave the first packet's labels alone and permute the other two sets of labels independently. This gives $6^2$ choices per triple.
+\end{itemize}
+
+These choices give distinct labeled graphs. Core incidences determine the directions. At each packet the recovered partition for a triple can be labeled canonically by its first cell, since $H_{r0}=0$. This gives back the preliminary labels. If two lists of choices give the same labels, then for each $c$ the two permutations $\phi_c$ differ by a constant. Hence the row set $S$ of $H$ must agree with a translate of $S$ or $-S$.
+
+Only the zero translation of $S$ works. A nonzero stabilizing translation would put a nonzero row and its negative in $S$, impossible since each nonzero row has a different zero position after the first column. If $S=d-S$ then $d\in S$. The case $d=0$ fails for the same reason. For nonzero $d$, a row other than $0,d$ would have to sum with another row to $d$. Doubling a nonzero row gives its negative, and the sum of any two distinct nonzero rows has weight three by inspection, whereas $d$ has weight four. This proves uniqueness of the sign, cell permutations and row assignment. The triple permutations are read off from the matchings to the first packet.
+
+For a fixed source graph, each labeled target isomorphic to it admits a map on the core and on the packets as bounded on page 4. There are at most $2^{15}$ ways to place the two directions of each packet. This fixes the image of each cell since its core hyperplane specifies both its normalized direction and its level. Only $6^{90}$ within-cell permutations remain. Thus the number of isomorphism classes is at least
+\[
+ \frac{30!\,(2\cdot6^5\cdot6!)^{15}\,36^{30}}
+      {233\,280\cdot360\cdot2^{15}\,6^{90}}
+ =\frac{30!\,155\,520^{15}}{233\,280\cdot360}
+ > 2.37\cdot10^{102}.\tag*{$\square$}
+\]
+
+\hd{Two explicit examples}
+The base graph in \texttt{build.py} uses lexicographic orders and unpermuted labels. The second interchanges the two nonzero labels at one incidence of the first triple. The full automorphism groups have orders three and one, respectively. In the first, simultaneously increasing $b$ by one gives a generator. The separate computation in \texttt{distinguish.py} certifies both group orders. The arguments above do not depend on that computation.
+\end{document}

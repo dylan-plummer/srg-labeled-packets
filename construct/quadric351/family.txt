@@ -1,0 +1,18 @@
+Core action bound 233280 schedule action bound 360
+Labeled graphs 70715767317456847223609988311717107511465450027649696140498295336753031969378040297168828608597633408167734372311637591528246449743254038799886766078886021714411520000000000000000000000
+Upper bound per isomorphism class 29733256465069893681911592603104498143557118201080257264893586380549558794348134400
+Lower bound on classes 2378339130143127305950470862046565093319750408046475244635170137005664504172563660800000000000000000000
+srg351_110_37_33.g6 c05801e197453d409d60fed59570714bf4fe9ede31c587ba9fa7f9d81eec440e
+Recovered all choices for seed None twist False
+srg351_110_37_33_twist.g6 110bf561bf8cc617cef1ef6a7c830057373486ea63034cfcc85bb657ed651a71
+Recovered all choices for seed None twist True
+Recovered all choices for seed 0 twist False
+Recovered all choices for seed 1 twist False
+Recovered all choices for seed 2 twist False
+Recovered all choices for seed 3 twist False
+Recovered all choices for seed 4 twist False
+Recovered all choices for seed 5 twist False
+Recovered all choices for seed 6 twist False
+Recovered all choices for seed 7 twist False
+Recovered all choices for seed 8 twist False
+Recovered all choices for seed 9 twist False

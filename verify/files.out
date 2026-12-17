@@ -1,0 +1,10 @@
+srg153_56_19_21.g6: (153, 56, 19, 21), complement (153, 96, 60, 60), complement relation True, |Aut| = 3
+srg153_56_19_21_twist.g6: (153, 56, 19, 21), complement (153, 96, 60, 60), complement relation True, |Aut| = 1
+srg351_110_37_33.g6: (351, 110, 37, 33), complement (351, 240, 162, 168), complement relation True, |Aut| = 3
+srg351_110_37_33_twist.g6: (351, 110, 37, 33), complement (351, 240, 162, 168), complement relation True, |Aut| = 1
+srg736_195_50_52.g6: (736, 195, 50, 52), complement (736, 540, 396, 396), complement relation True, |Aut| = 4
+srg736_195_50_52_twist.g6: (736, 195, 50, 52), complement (736, 540, 396, 396), complement relation True, |Aut| = 1
+srg1225_264_63_55.g6: (1225, 264, 63, 55), complement (1225, 960, 750, 760), complement relation True, |Aut| = 5
+srg1225_264_63_55_twist.g6: (1225, 264, 63, 55), complement (1225, 960, 750, 760), complement relation True, |Aut| = 1
+srg2425_504_103_105.g6: (2425, 504, 103, 105), complement (2425, 1920, 1520, 1520), complement relation True
+FILES PASS

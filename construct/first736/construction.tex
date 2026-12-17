@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs}
+\definecolor{navy}{HTML}{143650}
+\definecolor{teal}{HTML}{006662}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hd}[1]{\par\smallskip{\color{teal}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[2]{\noindent{\color{teal}\sffamily\bfseries 736\quad / \quad #1}\hfill{\sffamily 17 December 2026}\par
+{\color{navy}\Large\bfseries #2}\par\smallskip}
+\begin{document}
+\titleline{CONSTRUCTION}{Strongly regular graphs with parameters $(736,195,50,52)$}
+\textbf{Theorem.} There are more than $10^{72}$ pairwise nonisomorphic strongly regular graphs with these parameters. Each has edges lying in no 16-clique and so cannot be the point graph of a $pg(15,12,4)$. Their complements have parameters $(736,540,396,396)$.
+
+The construction uses 46 cliques of size 16, called \emph{sites}. We group 45 of them into five affine planes of order three. The key step is to join three sites at a time. Each such triple has twelve cells of size four and faces exactly twelve triples in the other planes.
+
+\hd{The vertices and the edges within a group}
+Write $S=\{0,1,2,3\}$. We use addition modulo four for direction indices, and bitwise XOR $\oplus$ for adding elements of $\F_4$, encoded as $0,1,z,1+z$ with $z^2=z+1$.
+
+The distinguished site $Q$ consists of $(c,d)\in\F_4^2$. The other vertices are
+\[
+ (g,x,a,b),\qquad g\in\{0,1,2,3,4\},\quad x=(j,t)\in\F_3^2,\quad a,b\in S.
+\]
+Fixing $g$ gives a \emph{group}, fixing $(g,x)$ gives a site, and fixing $(g,x,a)$ gives a \emph{cell}. Each site is a clique. For distinct sites in the same group join two vertices precisely when
+\[
+ y-x\in D_{a+a'},\qquad
+ (D_0,D_1,D_2,D_3)=\big(\langle(1,0)\rangle,\langle(1,1)\rangle,
+ \langle(0,1)\rangle,\langle(1,-1)\rangle\big)
+\]
+where $x,y$ are their sites and $a,a'$ their first symbols. Join $(c,d)\in Q$ to $(g,x,a,b)$ precisely when $a=\ell_g(c,d)$, where $\ell_g(c,d)=c+gd$ in $\F_4$ for $g<4$ and $\ell_4(c,d)=d$.
+
+\hd{The edges between groups}
+A \emph{packet} $P=(g,t)$ consists of the three sites with second coordinate $t$. The twelve cells in it have indices $4j+a$. Use the following generalized Hadamard matrix $H$ over the Klein four-group with indices starting at zero. For two distinct rows, their entrywise XOR takes each value in $S$ three times. The columns have the same property. Both statements can be checked directly.
+\begingroup\small\setcounter{MaxMatrixCols}{12}\[\setlength{\arraycolsep}{3.7pt}\renewcommand{\arraystretch}{.91}
+H=\begin{pmatrix}
+0&0&0&0&0&0&0&0&0&0&0&0\\
+0&3&2&3&2&2&0&3&1&1&0&1\\
+0&3&3&2&1&0&2&0&1&3&1&2\\
+0&0&3&1&2&1&2&2&0&1&3&3\\
+0&1&0&3&1&2&3&2&2&0&1&3\\
+0&1&3&0&3&3&2&1&2&2&0&1\\
+0&3&1&1&0&3&3&2&1&2&2&0\\
+0&0&1&3&3&2&1&1&0&3&2&2\\
+0&2&2&1&1&3&0&1&3&0&3&2\\
+0&2&0&2&3&1&3&0&3&1&2&1\\
+0&1&2&2&0&1&1&3&2&3&3&0\\
+0&2&1&0&2&0&1&3&3&2&1&3
+\end{pmatrix}\]
+\endgroup
+Call $R=(h,u)$ \emph{external} to $P$ if $h\ne g$. For each such $R$, label the vertices of $P$ by
+\[
+ L_{P,R}(g,(j,t),a,b)= b\oplus H_{3([h-g]_5-1)+u,\ 4j+a},
+\]
+where $[h-g]_5\in\{1,2,3,4\}$ is the residue modulo five. Independently for each unordered pair of packets in different groups choose a permutation $\pi_{P,R}$ of $S$, using its inverse in the reverse direction. Join $v\in P$ to $w\in R$ precisely when
+\[
+                \pi_{P,R}(L_{P,R}(v))=L_{R,P}(w).
+\]
+Taking all permutations to be the identity already gives an example.
+\newpage
+\titleline{PROOF OF EXISTENCE}{Why every choice of matchings works}
+Let $M=I+A$ denote the closed-neighborhood matrix. Each vertex sees its own 16 vertices and four vertices in each other site, giving row sum $16+45\cdot4=196$.
+
+\hd{Two consequences of row and column balance}
+For a fixed vertex in $P$, its neighbors in an external packet $R$ form a label class of size 12, one vertex in each cell. All twelve external packets use distinct rows at $P$.
+
+\textbf{Two vertices of one packet.} If they lie in the same cell and are distinct, their labels differ for every external packet. In different cells they have the same label towards exactly three external packets by column balance. Thus their closed neighborhoods intersect outside their group and $Q$ in respectively $0$ and $3\cdot12=36$ vertices.
+
+\textbf{Two distinct packets viewed from a third.} In a packet external to both, the two prescribed labels use distinct rows. Their XOR prescribes a row difference, attained in three columns. In each such column $b$ is determined. This gives exactly three common neighbors there, independently of the permutations.
+
+\hd{Intersections of distinct closed neighborhoods}
+\textbf{Both in $Q$.} The two vertices agree in exactly one of the five affine coordinates $\ell_g$. We obtain $16+9\cdot4=52$.
+
+\textbf{One in $Q$ and one in group $g$.} There are four common vertices in $Q$. In $g$, the vertex of $Q$ prescribes a symbol $a'$. The other vertex sees this symbol at all three sites on the line through $x$ in direction $D_{a+a'}$, giving twelve vertices. In each of the 36 remaining sites the first symbol is prescribed and then the second is determined. The sum is $4+12+36=52$.
+
+\textbf{Both in group $g$.} For a fixed first symbol $e$, the sites seen from $(g,x,a,b)$ inside $g$ form the line $x+D_{a+e}$, including $x$. For different first symbols the two lines intersect once for each $e$, giving $4\cdot4=16$ vertices and none in $Q$. For equal first symbols at distinct sites, the lines coincide for one $e$ and are disjoint for the other three. This gives $12+4=16$ including $Q$. For distinct cells we add 36 outside, either from three full label classes or from three vertices in each of twelve packets. Two distinct vertices in the same cell already share $4\cdot3\cdot4+4=52$ inside $g$ and $Q$, with none outside.
+
+\textbf{In different groups.} There is one common vertex in $Q$ since the two affine coordinates are independent. In each endpoint group twelve cells are seen by the local vertex, and the other vertex selects one member of each. The other three groups contain nine packets external to both. The total is $1+2\cdot12+9\cdot3=52$.
+
+\hd{The graph and its complement}
+It follows that
+\[
+ M^2=144I+52J,\qquad A^2=143I-2A+52J,\qquad (J-M)^2=144I+396J.
+\]
+This proves the two parameter claims. The rows of $M$ also give the blocks of a symmetric $2$-$(736,196,52)$ design. The symmetry and unit diagonal give a polarity with every point absolute.
+
+\smallskip
+{\small The row is marked \emph{?} in \href{https://aeb.win.tue.nl/graphs/srg/srgtab701-750.html}{A.\ E.\ Brouwer's table of strongly regular graphs, orders 701--750} (consulted 17 December 2026).}
+\newpage
+\titleline{STRUCTURE}{Which edges lie in a 16-clique?}
+Call an edge \emph{covered} if some 16-clique contains it. We show that the uncovered edges are exactly the edges between different groups. This identifies the groups from the abstract graph and rules out a partial geometry for every choice of the matchings.
+
+\hd{A clique meeting two groups would have to balance across packets}
+Let $C$ be a 16-clique. For vertices off $C$, the entries of $M\one_C$ have sum $16\cdot196-16^2=2880$ and sum of squares
+\[
+ \one_C^{\mathsf T}M^2\one_C-16^3=144\cdot16+52\cdot16^2-16^3=11520.
+\]
+Their variance is zero. Therefore $M\one_C=4\one+12\one_C$.
+
+Suppose $C$ meets at least two groups. It meets each ordinary cell at most once, since a vertex in another group sees only one member of that cell. It also meets $Q$ at most once, since two vertices in different groups have just one common neighbor in $Q$.
+
+Put $y=|C\cap Q|$. Each group $g$ that meets $C$ contains exactly $4-y$ of its vertices. To see this, choose an occupied cell in $g$ and a second vertex in that cell. This second vertex sees the same clique vertices in $g$ and $Q$ as the first, counting closed neighborhoods. It sees none of the clique vertices in any other group, since these all select the first vertex in that cell. Its four neighbors in $C$ give the claim.
+
+\textbf{Empty packet lemma.} If $C$ misses a packet $P$, then $4$ divides $|C\cap R|$ for every packet $R$ external to $P$. Indeed, split $P$ into the four classes of $L_{P,R}$. Each class has twelve vertices, hence sends $12\cdot4$ edges to $C$. Each clique vertex in $Q$ or the group of $P$ contributes equally to all classes because each class meets every cell once. Each clique vertex in another external packet contributes three to each class by row balance. A clique vertex in $R$ contributes twelve to a single class. Equal totals require equal numbers of these last vertices for the four classes.
+
+\textbf{If $y=0$}, exactly four groups occur. Take an empty packet in the fifth. By the lemma, each occupied group has its four vertices together in one packet $R$. Choose two other occupied packets. On the four vertices of $C\cap R$, the labels towards each of these two packets must be constant because the clique meets both. Taking their XOR cancels $b$, forcing a fixed difference of two distinct rows in four distinct columns of $H$. This contradicts row balance.
+
+\textbf{If $y=1$}, all five groups occur with three vertices each. The lemma forbids an empty packet since any other group has total three. Hence each packet contains one clique vertex. For $(c,d)\in C\cap Q$, some $g$ satisfies $\ell_g(c,d)=0$ (use $g=4$ if $d=0$). The three vertices in that group have $a=0$, so their sites are on a line of direction $D_0$. They lie in one packet, a contradiction.
+
+\hd{Every remaining edge is covered}
+Sites are cliques. For each $g,a$, the three cells of symbol $a$ on a line of direction $D_{2a}$ together with the four points of $Q$ having $\ell_g=a$ form a 16-clique. This covers all edges to $Q$ and all edges within a group with equal first symbols. For distinct symbols, put
+\[
+ w_0=(0,0),\quad w_1=(1,1),\quad w_2=(0,2),\quad w_3=(2,1).
+\]
+For $a\ne e$, $w_e-w_a$ spans $D_{a+e}$. Thus the four cells $(g,x+r w_a,a)$, one for each $a$, form a 16-clique for any $x\in\F_3^2$ and $r\in\F_3$. Choosing $r$ from the site difference and then $x$ covers every such edge. The $90\cdot48\cdot12=51\,840$ uncovered edges rule out these graphs as point graphs of a $pg(15,12,4)$, whose lines would cover every edge by 16-cliques.
+\newpage
+\titleline{ISOMORPHISM}{Counting the graphs}
+There are $\binom52 3^2=90$ unordered pairs of packets in distinct groups. Each permutation can be recovered from the labelled edges of its packet pair, since all four labels occur on each side. We thus have $24^{90}$ distinct labelled graphs. We bound how many of them can be isomorphic to any fixed member $G$.
+
+\hd{Recovering the parts from adjacency}
+The vertices incident with no uncovered edge form exactly $Q$. After deleting $Q$ and the uncovered edges, the connected components are the five groups. Indeed, sites are connected and any two sites in a group have edges between them.
+
+Inside a group, neighborhoods in $Q$ determine the four symbol classes indexed by $a$. The cells are precisely the classes of equal closed neighborhoods restricted to the group and $Q$. This follows from the intersection counts on page 2, since the restricted neighborhoods have size 52, and two from distinct cells intersect in 16 vertices.
+
+Finally take two vertices in one group and count their common neighbors inside any one other group. If they are in the same packet the answer is a multiple of twelve, since they see identical or disjoint classes in each of the other group's three packets. If they are in distinct packets the answer is nine by row balance. This recovers the packets.
+
+\hd{Bounding the number of images}
+Consider isomorphisms from $G$ to any member of the labelled family. There are at most $16!\,5!$ choices for the action on $Q$ and the groups. Once these are fixed, the map of first symbols in each group is forced by neighborhoods in $Q$.
+
+\textbf{Cells.} For symbols $a\ne e$, the bipartite adjacency between their nine cells on each side is three disjoint copies of $K_{3,3}$, corresponding to the three lines of direction $D_{a+e}$. For a fixed $a$, choose two other symbols $e,f$. The two partitions of its nine cells into parallel lines have prescribed image directions. Each has at most $3!$ possible line bijections. Two lines in distinct directions meet in one point, giving at most $36$ possible maps on those nine cells. Choose maps for $a=0,1$ this way. The image of each remaining cell is forced by its neighbors among the cells of symbols 0 and 1, which specify two lines in distinct directions. Thus there are at most $36^{10}$ cell maps over all five groups. The packet map is then fixed.
+
+\textbf{Within cells.} Take a spanning tree of the connected graph on the fifteen packets joining all pairs in different groups. Choose the permutation of four vertices in one root cell and the fourteen target matching permutations on the image tree. Between any two cells across a tree edge the adjacency is a perfect matching. The image of the root cell therefore forces the vertex maps of all cells in a neighboring packet, which in turn force all maps in the root packet. Continuing along the tree determines the entire vertex map, hence the labelled image of $G$. This gives at most $24^{15}$ choices.
+
+Dividing proves a lower bound on the number of isomorphism classes of
+\[
+ \frac{24^{90}}{16!\,5!\,36^{10}\,24^{15}} \;>\; 3.57\cdot10^{72}.
+\]
+\hd{Two explicit representatives}
+Use identity permutations throughout for the first graph. For the second, change only $\pi_{(0,0),(1,0)}$ to the cycle $(0\,1\,2)$, with the inverse in reverse. The supplied \texttt{verify.py} counts respectively 2,428 and 2,363 edges lying in exactly 300 four-cliques. This invariant distinguishes the two examples independently of the family bound.
+\end{document}

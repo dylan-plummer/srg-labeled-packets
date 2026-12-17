@@ -1,0 +1,6 @@
+q=3 first: rebuilt == srg153_56_19_21.g6: True; complement file: True; parameters (153, 56, 19, 21) / (153, 96, 60, 60)
+q=3 twist: rebuilt == srg153_56_19_21_twist.g6: True; complement file: True; parameters (153, 56, 19, 21) / (153, 96, 60, 60)
+q=4 first: rebuilt == srg736_195_50_52.g6: True; complement file: True; parameters (736, 195, 50, 52) / (736, 540, 396, 396)
+q=4 twist: rebuilt == srg736_195_50_52_twist.g6: True; complement file: True; parameters (736, 195, 50, 52) / (736, 540, 396, 396)
+q=5 first: rebuilt == srg2425_504_103_105.g6: True; complement file: True; parameters (2425, 504, 103, 105) / (2425, 1920, 1520, 1520)
+ALL REBUILDS PASS

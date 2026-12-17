@@ -1,0 +1,627 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Strongly regular graphs with parameters (153,56,19,21), (351,110,37,33), (736,195,50,52) and (1225,264,63,55) from labeled packets},pdfauthor={Dylan Plummer}}
+\usepackage{xcolor}
+\usepackage{tikz}
+% figures: values in F_3 (labels, entries of H, line labels) and edge types (Figure 2)
+\definecolor{valA}{HTML}{FDE725}\definecolor{valB}{HTML}{21918C}\definecolor{valC}{HTML}{440154}
+\colorlet{tySite}{black!70}\definecolor{tyE2}{HTML}{CC79A7}\definecolor{tyE3}{HTML}{E69F00}\definecolor{tyE4}{HTML}{0072B2}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\topfraction}{0.95}\renewcommand{\floatpagefraction}{0.6}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\AGaL}{A\Gamma L}
+
+\title[Strongly regular graphs from labeled packets]{Strongly regular graphs with parameters \texorpdfstring{$(153,56,19,21)$}{(153,56,19,21)}, \texorpdfstring{$(351,110,37,33)$}{(351,110,37,33)}, \texorpdfstring{$(736,195,50,52)$}{(736,195,50,52)} and \texorpdfstring{$(1225,264,63,55)$}{(1225,264,63,55)} from labeled packets}
+\author{Dylan Plummer}
+\address{Postdoctoral Fellow, Case Western Reserve University School of Medicine, Cleveland, Ohio, USA\newline ORCID 0000-0002-8901-5369}
+\email{dylan.plummer@case.edu}
+\date{Draft, 17 December 2026}
+
+\subjclass[2020]{05E30, 05B05, 05B15, 51E12}
+\keywords{strongly regular graph, generalized quadrangle, generalized Hadamard matrix, group divisible design, partial geometry}
+
+\begin{document}
+
+\begin{abstract}
+We construct strongly regular graphs, and hence their complements, for four parameter sets that were open in Brouwer's table: $(153,56,19,21)$, $(351,110,37,33)$, $(736,195,50,52)$ and $(1225,264,63,55)$. In each graph the vertices outside a core are partitioned into cells, and the cells into packets. Two packets in a common block of a group divisible design are joined by matching labels taken from a generalized Hadamard matrix. A packet lemma shows that the functions that vanish on the core and sum to zero on every cell span an invariant subspace on which $I+A$ has only two eigenvalues, so strong regularity reduces to a condition on a small quotient. When the core is a clique, the condition holds if the core and each group together form a strongly regular graph with the parameters of a generalized quadrangle, blown up by cliques and glued to the core along a line. This gives an infinite family that contains the graphs on $153$, $736$ and $1225$ vertices and continues with $\srg(2425,504,103,105)$. The graphs on $351$ vertices have the Brouwer--Haemers graph as their core. The parameter sets on $153$, $736$ and $1225$ vertices are those of point graphs of partial geometries, and we show that our graphs are not such point graphs. For one fixed indexing the construction gives exactly $722\,215\,156\,269\,312$ isomorphism classes on $153$ vertices; in general it gives more than $4.24\cdot10^{33}$, $2.37\cdot10^{102}$ and $1.62\cdot10^{198}$ isomorphism classes on $153$, $351$ and $736$ vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Brouwer's table~\cite{BrT} lists the parameter sets of strongly regular graphs on at most $1300$ vertices that satisfy the standard feasibility conditions, together with what is known about existence. On 17 December 2026 the table marked the four parameter sets in Table~\ref{tab:rows} as undecided. We construct graphs for all four; for background on strongly regular graphs see~\cite{BvM}.
+
+Three of the four are the parameter sets of point graphs of the partial geometries $pg(8,6,3)$, $pg(15,12,4)$ and $pg(24,10,5)$~\cite{Bose63}. No such geometries are known, and our graphs are not point graphs of partial geometries (Theorem~\ref{thm:structure}).
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+parameters & complement & eigenvalues & point graph of\\
+\midrule
+$(153,56,19,21)$ & $(153,96,60,60)$ & $56$, $5^{84}$, $(-7)^{68}$ & $pg(8,6,3)$\\
+$(351,110,37,33)$ & $(351,240,162,168)$ & $110$, $11^{130}$, $(-7)^{220}$ & --\\
+$(736,195,50,52)$ & $(736,540,396,396)$ & $195$, $11^{390}$, $(-13)^{345}$ & $pg(15,12,4)$\\
+$(1225,264,63,55)$ & $(1225,960,750,760)$ & $264$, $19^{440}$, $(-11)^{784}$ & $pg(24,10,5)$\\
+\bottomrule
+\end{tabular}
+\caption{The four parameter sets, all marked ``?'' in Brouwer's table on 17 December 2026. The last column gives the partial geometry, if any, whose point graph would have these parameters.}
+\label{tab:rows}
+\end{table}
+
+\subsection*{The mechanism}
+Outside a \emph{core}, the vertices are partitioned into \emph{cells} of $q$ vertices, and the cells into \emph{packets} of $m$ cells. A \emph{schedule} of $d$-sets of packets, each packet lying in $m$ of them, decides which packets are joined: inside a scheduled $d$-set, vertices are adjacent when their labels agree, and the labels come from the rows of a generalized Hadamard matrix $GH(q,m/q)$, one row for each scheduled set through the packet. All other adjacencies are constant on cells. The packet lemma (Lemma~\ref{lem:packet}) shows that the space of functions that vanish on the core and sum to zero on every cell is invariant and carries only the eigenvalues $m(d-1)$ and $-m$ of $I+A$. Whether the graph is strongly regular is then decided on the much smaller space of functions constant on cells. The part of the graph outside the core is a variant of the Wallis--Fon-Der-Flaass construction (Remark~\ref{rem:wfdf}).
+
+\subsection*{Clique cores}
+When the core is a clique $Q=\F_q^2$, the groups of the schedule are indexed by the $q+1$ parallel classes of $\F_q^2$, and the quotient condition holds when $Q$ together with each group is a strongly regular graph with the parameters of the point graph of a generalized quadrangle of order $(t,\tau)$, blown up by $q$-cliques and glued to $Q$ along a line. Here $t=q-1=\tau(d-1)$.
+
+\begin{theorem}\label{thm:clique-core}
+Let $q$ be a prime power, $d\ge2$, $\tau\ge1$ with $t=q-1=\tau(d-1)$. Suppose there are a generalized quadrangle of order $(t,\tau)$ (or, more generally, a strongly regular graph with its point graph parameters containing a clique of size $q$), a generalized Hadamard matrix $GH(q,\tau)$ over an abelian group of order $q$, and a group divisible design with $q+1$ groups of size $t$ and blocks of size $d$. Then there are strongly regular graphs with parameters
+\[
+ n=q^2\bigl(1+(q+1)t\tau\bigr),\quad k=q^2-1+q(q+1)t\tau,\quad \lambda=\mu-2+q(t-\tau),\quad \mu=q(1+q\tau),
+\]
+with eigenvalues $qt-1$ and $-q\tau-1$; these are the parameters of the point graph of a $pg(q^2-1,q\tau,q)$.
+\end{theorem}
+
+For $d=2$ we have $\tau=t$ and $\lambda=\mu-2$, and the conditions reduce to $q$ and $q-1$ being prime powers: the generalized quadrangles of order $(t,t)$ exist, a $GH(q,q-1)$ exists by Seberry~\cite{Seb80}, and the design is trivial. This gives $\srg(153,56,19,21)$, $\srg(736,195,50,52)$ and $\srg(2425,504,103,105)$ for $q=3,4,5$. For $d=3$ and $q=5$ the Hermitian quadrangle $H(3,4)$ of order $(4,2)$ gives $\srg(1225,264,63,55)$.
+
+\subsection*{A quadric core}
+\begin{theorem}\label{thm:351}
+There are strongly regular graphs with parameters $(351,110,37,33)$ whose core is the Brouwer--Haemers graph $\srg(81,20,1,6)$ on $\F_3^4$, with $270$ further vertices in cells over the $90$ hyperplanes with nonisotropic normals of the elliptic quadric, and a schedule of $30$ triples of packets given by the binary lines of $PG(3,2)$ outside an $\F_4$-spread.
+\end{theorem}
+
+\subsection*{Structure and counting}
+\begin{theorem}\label{thm:structure}
+The following hold.
+\begin{enumerate}
+\item[(a)] The graphs on $153$ and $736$ vertices of the coordinate model (Section~\ref{sec:model}) and the graphs on $1225$ vertices of Section~\ref{sec:1225} are not point graphs of partial geometries; nor is any graph of Construction~\ref{con:clique} built on a generalized quadrangle without a spread.
+\item[(b)] In the graphs of the coordinate model and in the graphs on $351$ vertices the core, the cells and the packets are determined by the graph; the graphs on $351$ vertices are not vertex-transitive.
+\item[(c)] For one fixed indexing the coordinate model gives exactly $722\,215\,156\,269\,312$ isomorphism classes of $\srg(153,56,19,21)$. In general the constructions give more than $4.24\cdot10^{33}$ of $\srg(153,56,19,21)$, more than $2.37\cdot10^{102}$ of $\srg(351,110,37,33)$, and more than $1.62\cdot10^{198}$ of $\srg(736,195,50,52)$. They give at least two isomorphism classes of $\srg(1225,264,63,55)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Outline}
+Section~\ref{sec:packet} proves the packet lemma. Section~\ref{sec:clique} proves Theorem~\ref{thm:clique-core} and describes the explicit models on $153$, $736$, $2425$ and $1225$ vertices; Section~\ref{sec:gh} gives the generalized Hadamard matrices. Section~\ref{sec:351} proves Theorem~\ref{thm:351}. Sections~\ref{sec:structure} and~\ref{sec:count} prove Theorem~\ref{thm:structure}. Section~\ref{sec:remarks} discusses further members of the families, the open rows that the method can reach, and a limit of the method.
+
+\section{The packet lemma}\label{sec:packet}
+
+Let $\Gamma$ be a graph and $M=I+A$ its closed adjacency matrix. Suppose the vertex set is the disjoint union of a set $X$ (the \emph{core}) and \emph{cells} of $q$ vertices each, and that the cells are partitioned into \emph{packets} of $m$ cells each, where $q\mid m$. Let $\mathcal S$ be a set of $d$-subsets of packets, $d\ge2$, such that every packet lies in exactly $m$ members of $\mathcal S$ and two packets lie in at most one common member. Let $F$ be a set of $q$ labels. Suppose that for every packet $P$ and every $\sigma\in\mathcal S$ containing $P$ there is a labeling $\lambda_{P,\sigma}\colon P\to F$ such that
+\begin{enumerate}
+\item[(L1)] each label occurs exactly once in every cell of $P$;
+\item[(L2)] for $\sigma\ne\sigma'$ through $P$, every pair $(\alpha,\beta)\in F^2$ occurs as $(\lambda_{P,\sigma}(v),\lambda_{P,\sigma'}(v))$ for exactly $m/q$ vertices $v\in P$.
+\end{enumerate}
+A generalized Hadamard matrix $H$ of order $m$ over a group $G$ of order $q$ gives such labelings: with rows indexed by the members of $\mathcal S$ through $P$ and columns by the cells of $P$, put $\lambda_{P,\sigma}(c,b)=b+H_{\sigma,c}$ for the vertex $b\in G$ of cell $c$, followed by any permutation of $G$. Finally suppose that
+\begin{enumerate}
+\item[(M1)] for $P\ne R$ in a common $\sigma\in\mathcal S$, $v\in P$ and $w\in R$, we have $M_{vw}=1$ exactly when $\lambda_{P,\sigma}(v)=\lambda_{R,\sigma}(w)$;
+\item[(M2)] every cell is a clique, and for any two cells not covered by (M1), and for any core vertex and any cell, the corresponding block of $M$ is constant.
+\end{enumerate}
+
+\begin{lemma}[Packet lemma]\label{lem:packet}
+Let $U$ be the space of functions on the vertices that vanish on $X$ and sum to zero on every cell. Then $MU\subseteq U$, and $M$ acts on $U$ with eigenvalues $m(d-1)$, of multiplicity $(q-1)|\mathcal S|$, and $-m$, of multiplicity $(d-1)(q-1)|\mathcal S|$.
+\end{lemma}
+
+\begin{proof}
+For a packet $P$, a member $\sigma\ni P$ and a function $f\colon F\to\mathbb R$ with $\sum f=0$, let $f_{P,\sigma}$ be $f\circ\lambda_{P,\sigma}$ on $P$ and zero elsewhere. By (L1) it lies in $U$. For $\sigma\ne\sigma'$ the spaces $U_{P,\sigma}=\{f_{P,\sigma}\}$ and $U_{P,\sigma'}$ are orthogonal: by (L2), $\langle f_{P,\sigma},g_{P,\sigma'}\rangle=\frac mq\sum_\alpha f(\alpha)\sum_\beta g(\beta)=0$. So the $m$ spaces $U_{P,\sigma}$, each of dimension $q-1$, span the $m(q-1)$-dimensional space of functions on $P$ with zero cell sums, and $U=\bigoplus_{P,\sigma}U_{P,\sigma}$.
+
+Blocks of $M$ that are constant on cells kill $U$, by (M2). Let $R\ne P$ lie in a common member $\sigma'$ with $P$. By (M1), the block $M_{R,P}$ maps $f_{P,\sigma}$ to the function $w\mapsto\sum\{f(\lambda_{P,\sigma}(v)):v\in P,\ \lambda_{P,\sigma'}(v)=\lambda_{R,\sigma'}(w)\}$ on $R$. If $\sigma'=\sigma$ this is $m\,f(\lambda_{R,\sigma}(w))$, since each label occurs $m$ times in $P$, so the image is $m f_{R,\sigma}$. If $\sigma'\ne\sigma$ it is $\frac mq\sum f=0$ by (L2). Hence for each $\sigma=\{P_1,\dots,P_d\}$ and each $f$, the span of $f_{P_1,\sigma},\dots,f_{P_d,\sigma}$ is invariant, and $M$ acts on it as $m(J_d-I_d)$, with eigenvalues $m(d-1)$ once and $-m$ with multiplicity $d-1$.
+\end{proof}
+
+Since $M$ is symmetric, it also preserves $U^\perp$, the space $W$ of functions that are constant on every cell. On $W$, every matching block of (M1) acts like $\frac1qJ$ on cell indicators. If $\Gamma$ is regular of degree $k$ with $k+1>m(d-1)$, and $M$ restricted to $W\cap\one^\perp$ has eigenvalues in $\{m(d-1),-m\}$, then $k+1$ is a simple eigenvalue of $M$, so $\Gamma$ is connected, and $\Gamma$ is strongly regular with nontrivial eigenvalues $m(d-1)-1$ and $-m-1$. Conversely, an $\srg(n,k,\lambda,\mu)$ with eigenvalues $r>0>s$ can only arise this way with $m=-s-1$ and $d=1+(r+1)/m$; this is the filter used in Section~\ref{sec:remarks}.
+
+Figure~\ref{fig:packets} shows the schedule and the labels in the construction on $351$ vertices.
+
+\begin{figure}[tp]
+\centering
+\input{figures/fig_packets.tikz}
+\caption{The packet mechanism, drawn from the construction on $351$ vertices (Section~\ref{sec:351}), where $q=3$, $m=6$ and $d=3$. Labels are shown as colors.
+(a) The schedule: the $15$ packets in five groups of three, and the six triples through one packet $P$, numbered. Two packets of different groups lie in exactly one triple.
+(b) The labels of the $18$ vertices of $P$ towards each of its six triples, from the rows of the $GH(3,2)$ of Example~\ref{ex:q3}; in each picture the six columns are the cells of $P$ and the three rows the vertices of a cell. Every column contains each color once, which is (L1). Two labelings put each pair of colors on exactly two vertices, which is (L2); the table shows this for triples $2$ and $3$.
+(c) One triple $\{P,R,S\}$, each packet colored by its labels towards this triple. The vertex $v$ is adjacent to the outlined vertices of $R$ and $S$, which are those with the color of $v$, one in each cell.
+In the clique-core constructions of Section~\ref{sec:clique} the same picture applies with pairs ($d=2$, orders $153$ and $736$) or triples ($d=3$, order $1225$) of packets, and the core is a clique instead of the Brouwer--Haemers graph.}
+\label{fig:packets}
+\end{figure}
+
+In the constructions below we prove strong regularity by counting common neighbors directly, which also gives the parameters. The lemma explains why these counts are constant, and it guided the search for the constructions.
+
+\section{Clique cores: blown-up quadrangles}\label{sec:clique}
+
+\subsection{The construction}
+Throughout, $q$ is a prime power, $d\ge2$, $\tau\ge1$ and $t=q-1=\tau(d-1)$.
+
+\emph{The quadrangle.} Let $S$ be a strongly regular graph on a point set $\mathcal P$ with parameters
+\[
+ \bigl(q(t\tau+1),\ (\tau+1)t,\ t-1,\ \tau+1\bigr),
+\]
+and let $L\subset\mathcal P$ be a clique of size $q$. The point graph of a generalized quadrangle of order $(t,\tau)$, with $L$ a line, is an example~\cite{PT}. We write $x\sim y$ for adjacency in $S$ and $N_S[x]$ for closed neighborhoods.
+
+\begin{lemma}\label{lem:S}
+In $S$ the following hold.
+\begin{enumerate}
+\item[(a)] Two distinct points have $q$ common closed neighbors if they are adjacent and $\tau+1$ if not.
+\item[(b)] Every point of $L$ has exactly $t\tau$ neighbors outside $L$.
+\item[(c)] Every point outside $L$ has exactly one neighbor in $L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Adjacent points have $t-1$ common neighbors, plus the two points themselves. (b) A point of $L$ has degree $(\tau+1)t$ and $t$ neighbors in $L$. (c) Two points of $L$ have their $t-1=q-2$ common neighbors in $L$. Hence, summing over the $qt\tau$ points $y\notin L$, the numbers $|N_S(y)\cap L|$ have sum $q\cdot t\tau$ by (b), and their squares have sum $qt\tau+2\binom q2\cdot0=qt\tau$. The mean is $1$ and the variance is $0$.
+\end{proof}
+
+\begin{construction}\label{con:clique}
+Let $G$ be an abelian group of order $q$, $H$ a generalized Hadamard matrix of order $q\tau$ over $G$, and let $\ell_g(c,d)=c+gd$ ($g\in\F_q$) and $\ell_\infty(c,d)=d$ be the $q+1$ linear forms on $Q=\F_q^2$; we call $g\in\F_q\cup\{\infty\}$ a \emph{group}. Choose:
+\begin{itemize}
+\item for each group $g$ a bijection $\sigma_g\colon\F_q\to L$;
+\item for each group a partition of $\mathcal P\setminus L$ into $t$ \emph{packets} of $q\tau$ points;
+\item a group divisible design on the $(q+1)t$ packets, with the packets of a group forming a group, blocks of size $d$ meeting each group at most once, and every two packets of different groups in exactly one block; every packet then lies in $qt/(d-1)=q\tau$ blocks;
+\item for each packet $P$ a bijection $\rho_P$ from the blocks through $P$ to the rows of $H$, a bijection $\kappa_P$ from the points of $P$ to the columns, and for each block $\beta\ni P$ a permutation $\pi_{P,\beta}$ of $G$.
+\end{itemize}
+The vertices are the points of $Q$ and the \emph{ordinary vertices} $(g,x,b)$ with $x\in\mathcal P\setminus L$ and $b\in G$; fixing $(g,x)$ gives a \emph{cell}. A vertex $(g,x,b)$ in packet $P$ has the label $L_{P,\beta}(g,x,b)=\pi_{P,\beta}\bigl(b+H_{\rho_P(\beta),\kappa_P(x)}\bigr)$ towards each block $\beta\ni P$. Two distinct vertices are adjacent in the following cases:
+\begin{itemize}
+\item[(E1)] both lie in $Q$;
+\item[(E2)] $p\in Q$ and $(g,x,b)$ with $x\sim\sigma_g(\ell_g(p))$;
+\item[(E3)] $(g,x,b)$ and $(g,x',b')$ with $x=x'$ or $x\sim x'$;
+\item[(E4)] $v\in P$ and $w\in R$ for packets $P\ne R$ in a common block $\beta$, with $L_{P,\beta}(v)=L_{R,\beta}(w)$.
+\end{itemize}
+\end{construction}
+
+Thus $Q$ together with one group is the graph $S$ with every point replaced by a $q$-clique, the $q$ points of $L$ becoming the $q$ lines of one parallel class of $Q$.
+
+\begin{theorem}\label{thm:clique-proof}
+Every graph of Construction~\ref{con:clique} is strongly regular with the parameters of Theorem~\ref{thm:clique-core}. More precisely, for distinct vertices $v,w$,
+\[
+ |N[v]\cap N[w]|=\mu+\kappa\,[v\sim w],\qquad \mu=q(1+q\tau),\quad \kappa=q(t-\tau),
+\]
+and $M^2=\kappa M+\mu J+q^2t\tau I$.
+\end{theorem}
+
+\begin{lemma}\label{lem:balance}
+The labels have the following properties.
+\begin{enumerate}
+\item[(a)] Two distinct vertices of one cell have different labels towards every block. Two vertices of one packet in different cells have equal labels towards exactly $\tau$ of the $q\tau$ blocks through the packet.
+\item[(b)] Let $v\in P_v$ and $w\in P_w$ with $P_v\ne P_w$, and let $R\notin\{P_v,P_w\}$ be a packet sharing a block $\beta_v$ with $P_v$ and a block $\beta_w$ with $P_w$. If $\beta_v\ne\beta_w$, then $v$ and $w$ have exactly $\tau$ common neighbors in $R$. If $\beta_v=\beta_w$, they have $q\tau$ common neighbors in $R$ if $v\sim w$ and none otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first claim is clear. For columns $j\ne j'$ and last coordinates $b,b'$ the labels agree when $H_{r,j}-H_{r,j'}=b'-b$, which happens for exactly $\tau$ rows $r$ by column balance. (b) The neighbors of $v$ in $R$ form a label class of $L_{R,\beta_v}$, and those of $w$ a label class of $L_{R,\beta_w}$. If $\beta_v\ne\beta_w$ the two rows differ, and by row balance the two classes meet in $\tau$ vertices. If $\beta_v=\beta_w=\beta$, then $P_v,P_w\in\beta$, so $v\sim w$ exactly when their labels towards $\beta$ agree, which is when the two classes coincide.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clique-proof}]
+Write $e=[v\sim w]$. The local graph on $Q$ and one group $g$ is the blow-up of $S$, so for vertices of $Q\cup g$ lying over points $x,y$ of $S$ their common closed neighborhood inside $Q\cup g$ has $q\,|N_S[x]\cap N_S[y]|$ vertices: $q^2$ if $e=1$ and $q(\tau+1)$ if $e=0$, by Lemma~\ref{lem:S}(a), and $q|N_S[x]|=q(1+(\tau+1)t)$ if $x=y$.
+
+\emph{Degrees.} A point of $Q$ sees $Q$ and, in each group, the $t\tau$ cells adjacent to a point of $L$ (Lemma~\ref{lem:S}(b)): $q^2+(q+1)qt\tau$ vertices with itself. An ordinary vertex sees $q(1+(\tau+1)t)$ vertices in its own cell, group and $Q$ (Lemma~\ref{lem:S}(c)), and one vertex in each cell of the other $q$ groups, $q\cdot qt\tau$ in all, by (L1). Both totals are $q^2+q(q+1)t\tau=k+1$, since $q+qt=q^2$.
+
+\emph{Two points of $Q$.} They lie on a common line of exactly one class $g$. In $Q\cup g$ they lie over the same point of $L$, which gives $q^2$ points of $Q$ and the $qt\tau$ vertices of the cells adjacent to that point. In another group $h$ they lie over two points of $L$, whose common neighbors lie in $L$; this adds nothing. The total is $q^2+qt\tau=\mu+\kappa$, and indeed $e=1$.
+
+\emph{A point $p\in Q$ and $v=(g,x,b)$.} Inside $Q\cup g$ we get $q^2$ or $q(\tau+1)$ according as $e=1$ or $e=0$. In each other group $h$, $p$ sees the $t\tau$ cells adjacent to $\sigma_h(\ell_h(p))$ and $v$ sees one vertex of each cell: $t\tau$. The total is $q^2+qt\tau=\mu+\kappa$ or $q(\tau+1)+qt\tau=\mu$.
+
+\emph{Two vertices of one cell.} Inside $Q\cup g$ they share $q(1+(\tau+1)t)$ vertices, and outside none by Lemma~\ref{lem:balance}(a). The total is $q+qt+qt\tau=\mu+\kappa$, and $e=1$.
+
+\emph{Two vertices of one group in different cells.} Inside $Q\cup g$: $q^2$ or $q(\tau+1)$. Outside: if they lie in one packet, they see the same label class (of $q\tau$ vertices) in the $d-1$ other packets of each of $\tau$ blocks and disjoint classes otherwise, by Lemma~\ref{lem:balance}(a): $\tau(d-1)q\tau=qt\tau$. If they lie in different packets of the group, these two packets share no block, and each of the $qt$ packets of other groups contributes $\tau$ by Lemma~\ref{lem:balance}(b): again $qt\tau$. The total is $\mu+\kappa e$.
+
+\emph{Two vertices $v=(g,x,b)\in P$ and $w=(h,y,b')\in R$ of different groups.} In $Q$: $v$ sees the line of class $g$ over the neighbor of $x$ in $L$, $w$ a line of class $h$, and the two lines meet in one point. In group $g$, $v$ sees the $(\tau+1)t$ full cells over $N_S[x]\setminus L$, and $w$ sees one vertex of each: $(\tau+1)t$; likewise in group $h$. The other $q-1$ groups contain $(q-1)t$ packets. The block $\beta$ through $P$ and $R$ contains $d-2$ of them, each contributing $q\tau e$, and the others contribute $\tau$ each by Lemma~\ref{lem:balance}(b). Using $(d-2)\tau=t-\tau$, the total is
+\[
+ 1+2(\tau+1)t+(q-1)t\tau-(t-\tau)+q(t-\tau)e=(1+t+\tau+(q+1)t\tau)+\kappa e,
+\]
+and $1+t+\tau+(q+1)t\tau=q+\tau(1+t)^2=q(1+q\tau)=\mu$.
+
+Hence $M^2=\mu J+\kappa(M-I)+(k+1-\mu)I$, and $k+1-\mu-\kappa=q^2t\tau$. On $\one^\perp$ the eigenvalues of $M$ are the roots $qt$ and $-q\tau$ of $\theta^2-\kappa\theta-q^2t\tau$, so $A$ has eigenvalues $qt-1$ and $-q\tau-1$ and is strongly regular with $\lambda=\mu+\kappa-2$.
+\end{proof}
+
+In the language of Section~\ref{sec:packet}, $m=q\tau$, the schedule consists of the blocks of the design, and the eigenvalues are $m(d-1)=qt$ and $-m=-q\tau$. The smallest eigenvalue gives the Delsarte bound $1+k/(q\tau+1)=q^2$ for cliques, and the parameters are those of the point graph of a $pg(q^2-1,q\tau,q)$.
+
+\begin{remark}\label{rem:generality}
+The theorem allows any packet partition and any $S$ with the stated parameters. For $q=4$ both generalized quadrangles of order $(3,3)$, $W(3)$ and its dual $Q(4,3)$, can be used, and \texttt{verify/gq\_family.py} checks random members with random packet partitions, random designs and random labels. For $\tau=1$ the quadrangle is a $q\times q$ grid and the graphs have the parameters of Latin square graphs $L_{q+1}(q^2)$, for instance $\srg(81,32,13,12)$ and $\srg(256,75,26,20)$, which are known.
+\end{remark}
+
+\subsection{\texorpdfstring{A coordinate model for $d=2$}{A coordinate model for d=2}}\label{sec:model}
+The graphs on $153$ and $736$ vertices were first found in the following coordinates, which also give the graph files. Let $q$ and $t=q-1$ be prime powers, $\Sigma=\F_t^2$, and number the $q=t+1$ directions (one-dimensional subspaces) of $\Sigma$ by the symbols $\F_q$. A \emph{direction table} is a map $\delta$ from pairs of symbols to directions with $\delta(a,e)=\delta(e,a)$ and $e\mapsto\delta(a,e)$ bijective for every $a$; we use $\delta(a,e)=D_{a\boxplus e}$, where $\boxplus$ is addition of indices modulo $q$.
+
+Let $S_\delta$ be the graph on $L=\F_q$ together with the pairs $(x,a)\in\Sigma\times\F_q$, in which $L$ is a clique, $a\in L$ is adjacent to the pairs $(x,a)$, and $(x,a)\sim(x',a')$ when $x=x'$ or $x'-x\in\delta(a,a')$.
+
+\begin{lemma}\label{lem:model}
+$S_\delta$ is strongly regular with parameters $(q(t^2+1),qt,t-1,q)$, the parameters of the point graph of a generalized quadrangle of order $(t,t)$, and $L$ is a clique of size $q$.
+\end{lemma}
+
+\begin{proof}
+For a pair $(x,a)$ and a symbol $e$, the sites $x'$ with $(x',e)\in N[(x,a)]$ form the line $x+\delta(a,e)$, of $t$ sites. Degrees: $(x,a)$ is adjacent to the other $q-1$ pairs at $x$, to one pair at each of the $t-1$ further sites of $x+\delta(a,e)$ for each symbol $e$, and to the symbol $a\in L$; this is $q-1+q(t-1)+1=qt$. A symbol $a\in L$ has $t$ neighbors in $L$ and $t^2$ pairs. Common neighbors: two symbols have the other $t-1$ symbols. A symbol $a$ and a pair $(x,a)$ have the $t-1$ pairs $(x',a)$ on $x+\delta(a,a)$. A symbol $a$ and a pair $(x,e)$, $e\ne a$, have the symbol $e$ and the $t$ pairs $(x',a)$ on $x+\delta(e,a)$: $q$. Two pairs $(x,a),(x',a')$: for each symbol $e$ the lines $x+\delta(a,e)$ and $x'+\delta(a',e)$ have different directions if $a\ne a'$, so they meet in one site, giving one common pair $(y_e,e)$ for each $e$; the two cases $e=a$ and $e=a'$ give the two pairs themselves exactly when $x'-x\in\delta(a,a')$ (including $x=x'$). So adjacent pairs with $a\ne a'$ have $q-2=t-1$ common neighbors and nonadjacent ones $q$. If $a=a'$ and $x\ne x'$, the lines coincide for the unique $e$ with $x'-x\in\delta(a,e)$ and are disjoint otherwise; together with the symbol $a$ this gives $t-2+1=t-1$ common neighbors if $e=a$, that is, if the pairs are adjacent, and $t+1=q$ otherwise.
+\end{proof}
+
+With $S=S_\delta$, $d=2$, $\sigma_g$ the identity on symbols, and the packets the cells $(x,a)$ with $x$ on a line of direction $\delta(0,0)$, Construction~\ref{con:clique} becomes: ordinary vertices $(g,x,a,b)$ with $g\in\F_q\cup\{\infty\}$, $x\in\Sigma$, $a,b\in\F_q$; a \emph{site} is fixed by $(g,x)$ and is a $q^2$-clique; $p\in Q$ is adjacent to $(g,x,a,b)$ when $\ell_g(p)=a$; inside a group, $(g,x,a,b)\sim(g,x',a',b')$ when $x=x'$ or $x'-x\in\delta(a,a')$; and two packets of different groups are joined by label matchings. Figure~\ref{fig:construction} shows the case $q=3$.
+
+For the graph files, number the groups $0,1,\dots,q-1,q$ with $q$ standing for $\infty$ (for $q=4$ the elements $0,1,z,1+z$ of $\F_4$, $z^2=z+1$, are numbered $0,1,2,3$), write the sites as $x=(j,y)$, let $D_0$ be horizontal so that the packets are $P=(g,y)$, give at $P=(g,y)$ the block $\{P,(h,u)\}$ the row $t([h-g]_{q+1}-1)+u$, where $[h-g]_{q+1}\in\{1,\dots,q\}$ is the residue modulo $q+1$, and the cell $((j,y),a)$ the column $qj+a$. A permutation $\pi_{P,R}$ of the labels at $R$ is applied for each pair, with the identity as default.
+
+\begin{example}\label{ex:q3}
+$q=3$, $(D_0,D_1,D_2)=(\langle(1,0)\rangle,\langle(0,1)\rangle,\langle(1,1)\rangle)$ and
+\[
+ H=\begin{pmatrix}
+ 0&0&0&0&0&0\\0&0&1&1&2&2\\0&1&0&2&1&2\\0&1&2&0&2&1\\0&2&1&2&0&1\\0&2&2&1&1&0
+ \end{pmatrix}.
+\]
+All $\pi$ the identity gives \texttt{srg153\_56\_19\_21.g6}; changing only $\pi_{(0,0),(1,0)}$ to $b\mapsto-b$ gives \texttt{srg153\_56\_19\_21\_twist.g6}.
+\end{example}
+
+\begin{example}\label{ex:q4}
+$q=4$, $(D_0,D_1,D_2,D_3)=(\langle(1,0)\rangle,\langle(1,1)\rangle,\langle(0,1)\rangle,\langle(1,-1)\rangle)$ and $H$ the matrix of Table~\ref{tab:H4}. All $\pi$ the identity gives \texttt{srg736\_195\_50\_52.g6}; changing $\pi_{(0,0),(1,0)}$ to the cycle $(0\,1\,2)$ gives \texttt{srg736\_195\_50\_52\_twist.g6}.
+\end{example}
+
+\begin{table}[ht]
+\centering\small
+$\begin{array}{cccccccccccc}
+0&0&0&0&0&0&0&0&0&0&0&0\\
+0&3&2&3&2&2&0&3&1&1&0&1\\
+0&3&3&2&1&0&2&0&1&3&1&2\\
+0&0&3&1&2&1&2&2&0&1&3&3\\
+0&1&0&3&1&2&3&2&2&0&1&3\\
+0&1&3&0&3&3&2&1&2&2&0&1\\
+0&3&1&1&0&3&3&2&1&2&2&0\\
+0&0&1&3&3&2&1&1&0&3&2&2\\
+0&2&2&1&1&3&0&1&3&0&3&2\\
+0&2&0&2&3&1&3&0&3&1&2&1\\
+0&1&2&2&0&1&1&3&2&3&3&0\\
+0&2&1&0&2&0&1&3&3&2&1&3
+\end{array}$
+\caption{A generalized Hadamard matrix of order $12$ over $(\F_4,+)$, with $\F_4=\{0,1,z,1+z\}$ numbered $0,1,2,3$.}
+\label{tab:H4}
+\end{table}
+
+\begin{example}\label{ex:q5}
+$q=5$, $D_k$ the direction of slope $k$ for $k=0,1,2,3$ (in the numbering of $\F_4$) and $D_4$ vertical, and $H$ given by Proposition~\ref{prop:gh}. This gives \texttt{srg2425\_504\_103\_105.g6}.
+\end{example}
+
+\begin{figure}[tp]
+\centering
+\input{figures/fig_construction.tikz}
+\caption{The coordinate model for $q=3$, $t=2$ (a clique core with pairs of packets), drawn from the graph of Example~\ref{ex:q3}.
+(a) The ingredients, with elements of $\F_3$ shown as colors as in Figure~\ref{fig:packets}. Each point of $Q=\F_3^2$ is colored by its value of $\ell_g$, one picture for each parallel class $g$; the lines of class $g$ are the color classes. The three directions of $\Sigma=\F_2^2$ and the direction table $\delta$ govern the edges inside a group. The matrix $H$, a generalized Hadamard matrix over $\F_3$, governs the edges between groups.
+(b), (c) All $153$ vertices. $Q$ is on the left and the four groups on the right. In each group the two packets $P_0,P_1$ are the rows, and each packet has two sites, drawn as $3\times3$ squares. Within a site the column is the first symbol $a$ and the row the last coordinate $b$, so a cell is a column of three vertices.
+(b) The closed neighborhood of $v=(0,(0,0),1,0)$, colored by the rule that makes each vertex adjacent to $v$. Inside the group $v$ sees whole cells; in every other packet it sees one vertex per cell.
+(c) The $\mu=21$ common closed neighbors of $v$ and $w=(1,(1,1),2,1)$ from another group, as counted in the proof of Theorem~\ref{thm:clique-proof}: $1+2(\tau+1)t+(q-1)t\tau$.}
+\label{fig:construction}
+\end{figure}
+
+\subsection{\texorpdfstring{Triples of packets: $1225$ vertices}{Triples of packets: 1225 vertices}}\label{sec:1225}
+Take $q=5$, $d=3$, $\tau=2$, $t=4$.
+
+\emph{The quadrangle.} Let $h(x,y)=\sum_{i=1}^4x_iy_i^2$ on $\F_4^4$. The $45$ isotropic projective points ($h(x,x)=0$, that is, $x$ has even support), adjacent when orthogonal, form the point graph of the Hermitian quadrangle $H(3,4)$ of order $(4,2)$, an $\srg(45,12,3,3)$~\cite{PT}. For $L$ take the line $\{(a,a,b,b)\}$.
+
+\emph{The design.} Translate $\{0,1,4\}$ and $\{0,2,7\}$ modulo $13$; their differences cover every nonzero residue once, so the translates form a Steiner triple system on $\mathbb Z_{13}$. The six triples through $0$ pair up the other twelve points. Delete $0$ and these triples, double every remaining point, and identify the four copies of the two points of each pair with the four packets of a group. Replacing each surviving triple $\{x,y,z\}$ by the four triples $\{(x,i),(y,j),(z,i+j)\}$, $i,j\in\F_2$, gives a group divisible design with six groups of four packets and $80$ blocks of size three.
+
+\emph{The matrix.} Index rows by $(0,x)$, $(1,x)$ and columns by $(a,y)$, with $x,y\in\F_5$ and $a\in\{1,2\}$, and put $H_{(0,x),(a,y)}=xy-x^2/(4a)$ and $H_{(1,x),(a,y)}=a(y+x/2)^2$. This is a $GH(5,2)$ (Section~\ref{sec:gh}).
+
+Any partition of the $40$ cells of each group into four packets of ten works. The two graph files \texttt{srg1225\_264\_63\_55.g6} and \texttt{srg1225\_264\_63\_55\_twist.g6} use the orderings of \texttt{construct/triples1225/build.py}; the second transposes the labels $0,1$ at one incidence.
+
+\section{The generalized Hadamard matrices}\label{sec:gh}
+
+A generalized Hadamard matrix $GH(q,\tau)$ over a group $G$ of order $q$ is a $q\tau\times q\tau$ matrix with entries in $G$ such that for any two distinct rows the differences of corresponding entries take every value of $G$ exactly $\tau$ times. For abelian $G$ the same then holds for columns. For $\tau=1$ the multiplication table of $\F_q$ is a $GH(q,1)$. Seberry~\cite{Seb80} constructed a $GH(q,q-1)$ over $(\F_q,+)$ whenever $q$ and $q-1$ are prime powers; see also Ionin~\cite[Remark~2.11(iii)]{Ion99}. We give an explicit version.
+
+\begin{proposition}\label{prop:gh}
+Let $q$ and $t=q-1$ be prime powers, let $f\colon\F_t\to\F_q^\times$ be a bijection and $u_x=f^{-1}(x)$ for $x\ne0$. Index rows by $(x,i)$ and columns by $(y,j)$ in $\F_q\times\F_t$ and put
+\[
+ H_{(x,i),(y,j)}=\begin{cases}
+ y\,(1+f(i)) & x=0,\\
+ x\,(1+f(j)) & y=0,\\
+ x+y+f(i+u_xu_y)\,f(j) & xy\ne0.
+ \end{cases}
+\]
+Then $H$ is a $GH(q,t)$ over $(\F_q,+)$.
+\end{proposition}
+
+\begin{proof}
+Compare rows $(x,i)\ne(x',i')$ in the blocks of $t$ columns with fixed $y$.
+
+If $x=x'=0$ then $i\ne i'$, and in block $y$ the difference is the constant $y(f(i)-f(i'))$, which runs through $\F_q$ as $y$ does: each value $t$ times. If $x=x'\ne0$ then $i\ne i'$; the block $y=0$ gives $t$ zeros, and a block $y\ne0$ gives $(f(i+u_xu_y)-f(i'+u_xu_y))f(j)$, $j\in\F_t$, which runs once through $\F_q^\times$ because $f(j)$ does.
+
+If $x,x'\ne0$ are distinct, in each block the difference is $x-x'$ plus $c\,f(j)$ with $c$ independent of $j$: for $y=0$, $c=x-x'\ne0$; for $y\ne0$, $c=f(i+u_xu_y)-f(i'+u_{x'}u_y)$, which vanishes exactly when $i-i'=(u_{x'}-u_x)u_y$, that is, for exactly one $y\ne0$. A block with $c\ne0$ gives every value except $x-x'$ once, and the block with $c=0$ gives $x-x'$ $t$ times. Over the $q$ blocks, $x-x'$ and every other value occur $t$ times.
+
+If $x\ne0=x'$: the block $y=0$ gives $x(1+f(j))$, every value except $x$ once; a block $y\ne0$ gives $x-yf(i')+f(\cdot)f(j)$, every value except $x-yf(i')$ once. The omitted values $x$ and $x-yf(i')$, $y\in\F_q^\times$, are $q$ distinct elements, so every element occurs $t$ times.
+
+For columns, let $\chi$ be a nontrivial additive character and $X=(\chi(H_{rs}))$. Row balance gives $XX^*=qtI$, hence $X^*X=qtI$, so every nontrivial character sums to zero over the differences of two distinct columns; the multiplicities of the differences are therefore all equal to $t$.
+\end{proof}
+
+The program \texttt{verify/gh\_formula.py} checks the conclusion for $f(i)=i+1$ on the integer numbering of the fields for all $q\le32$ ($q=3,4,5,8,9,17,32$). For $q=5$ this is the matrix of Example~\ref{ex:q5}. The matrices of Examples~\ref{ex:q3} and~\ref{ex:q4} and of Section~\ref{sec:1225} are checked directly. For the last one, within each half of the rows the difference of two rows is linear in $y$ with nonzero slope for each $a$, and between the halves
+\[
+ H_{(1,u),(a,y)}-H_{(0,x),(a,y)}=a\Bigl(y+\frac u2-\frac x{2a}\Bigr)^2+\frac{ux}{2},
+\]
+where $a=1,2$ runs over both square classes of $\F_5$; so every difference takes each value twice.
+
+\section{\texorpdfstring{A quadric core: $351$ vertices}{A quadric core: 351 vertices}}\label{sec:351}
+
+\subsection{The construction}
+Let $X=\F_3^4$, $Q(x)=x_1^2+x_2^2+x_3^2-x_4^2$ and $B(x,y)=x_1y_1+x_2y_2+x_3y_3-x_4y_4$. Joining distinct $x,y\in X$ when $Q(x-y)=0$ gives the Brouwer--Haemers graph, an $\srg(81,20,1,6)$~\cite{BH92}. Of the $81$ vectors, $21$ satisfy $Q=0$, so $10$ projective points are isotropic and $30$ are not.
+
+For each of the $30$ nonisotropic directions take the representative $a$ with first nonzero coordinate $1$, and for each $s\in\F_3$ a \emph{cell} $C(a,s)$ of three vertices $b\in\F_3$, forming a triangle, whose neighbors in $X$ are the $27$ points of the hyperplane $X(a,s)=\{x:B(a,x)=s\}$. (The package \texttt{construct/quadric351} uses the ordinary dot product instead; reversing the last coordinate of $a$ preserves $Q(a)$ and turns one into the other, so both describe the same $90$ hyperplanes.) Pair the $30$ directions arbitrarily; each pair $\{a,a^*\}$ gives a \emph{packet} of six cells, in which the nine vertices of direction $a$ are completely joined to the nine of direction $a^*$, while distinct cells of the same direction are not joined.
+
+Identify the $15$ packets with the nonzero vectors of $\F_4^2=\F_2^4$. The five one-dimensional $\F_4$-subspaces give five groups of three packets. The schedule consists of the $30$ binary lines $\{u,v,u+v\}$ that are not contained in a group: every packet lies in six of them, and two packets of different groups lie in exactly one. At each packet the six triples through it are assigned to the rows and its six cells to the columns of the matrix $H$ of Example~\ref{ex:q3}, a $GH(3,2)$; a vertex $b$ of a cell in column $c$ gets the label $b+\epsilon H_{rc}$ towards the triple in row $r$, with a sign $\epsilon=\pm1$ per packet, followed by any permutation per incidence. Vertices of different packets of a triple are adjacent when their labels agree. This gives $81+30\cdot3\cdot3=351$ vertices.
+
+\subsection{The quadric}
+\begin{lemma}\label{lem:quadric}
+The quadric $Q$ has the following properties.
+\begin{enumerate}
+\item[(a)] There is no totally isotropic two-dimensional subspace.
+\item[(b)] For $x\in X$ and a cell $C(a,s)$, the closed neighborhood $N_X[x]$ of $x$ in the core meets $X(a,s)$ in $9$ points if $x\in X(a,s)$ and in $6$ points otherwise.
+\item[(c)] For $d\ne0$, the number of nonisotropic directions $a$ with $B(a,d)=0$ is $12$ if $Q(d)=0$ and $9$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A totally isotropic plane would give a basis in which the Gram matrix of $B$ has blocks $0,D,D^\top,E$, of determinant $(\det D)^2$, a square; but $\det B=-1$ is a nonsquare in $\F_3$.
+
+Let $d\ne0$ and count the zeros of $Q$ in $d^\perp=\{z:B(d,z)=0\}$. If $Q(d)=0$, then $d\in d^\perp$ is the radical of $Q|_{d^\perp}$, and the induced binary form on $d^\perp/\langle d\rangle$ is nondegenerate and anisotropic by (a), so the zeros are the three vectors of $\langle d\rangle$. If $Q(d)\ne0$, then $Q|_{d^\perp}$ is a nondegenerate ternary form and has $9$ zeros. Since $z\mapsto-z$ swaps the two other level sets of $B(d,\cdot)$, these contain $(21-3)/2=9$ or $(21-9)/2=6$ zeros each.
+
+(b) We have $N_X[x]=x+Z$ with $Z$ the zeros of $Q$, and $|N_X[x]\cap X(a,s)|=\#\{z\in Z:B(a,z)=s-B(a,x)\}$. As $Q(a)\ne0$, this is $9$ if $s=B(a,x)$ and $6$ otherwise.
+
+(c) The condition says that $a$ is one of the $13$ projective points of $d^\perp$. Of these, $1$ or $4$ are isotropic, by the count of zeros above.
+\end{proof}
+
+\begin{theorem}\label{thm:351-proof}
+Every graph of this construction is an $\srg(351,110,37,33)$; more precisely $|N[v]\cap N[w]|=33+6[v\sim w]$ for distinct $v,w$, and $A^2=77I+4A+33J$.
+\end{theorem}
+
+\begin{proof}
+The labels satisfy Lemma~\ref{lem:balance} with $q=3$, $\tau=2$: cell mates never agree, two vertices in different cells of a packet agree in exactly two of its six triples, and for two different triples through a packet the two prescribed labels occur together on exactly two vertices.
+
+\emph{Degrees.} A core point sees $21$ core points and one cell of each of the $30$ directions: $111$ with itself. An outer vertex sees $27$ core points, $12$ vertices of its packet (its cell and the three cells of the other direction), and one vertex in each of the six cells of the $12$ packets of other groups: $111$.
+
+\emph{Two core points $x,y$.} They have $3$ or $6$ common closed core neighbors as they are adjacent or not (the graph has $\lambda=1$, $\mu=6$). The cells containing both in their hyperplanes are one for each direction $a$ with $B(a,x-y)=0$: $12$ or $9$ by Lemma~\ref{lem:quadric}(c). Totals $3+36=39$ and $6+27=33$.
+
+\emph{A core point $x$ and an outer vertex $v\in C(a,s)$ in packet $P$.} Core: $9$ or $6$ (Lemma~\ref{lem:quadric}(b)), as $e=1$ or $0$. In $P$: $x$ sees one cell of each of the two directions, and $v$ sees its own cell and all cells of the other direction; common: three vertices of the other direction, and three in $C(a,s)$ if $e=1$. In each of the $12$ outside packets, $x$ sees two cells and $v$ one vertex per cell: $24$. Total $33+6e$.
+
+\emph{Two vertices of one cell.} They share their $27$ core neighbors and $12$ local vertices, and nothing outside: $39$.
+
+\emph{Different cells of one packet.} If the cells have the same direction (not adjacent), their hyperplanes are parallel, and they share the nine local vertices of the other direction. If the directions are opposite (adjacent), the hyperplanes meet in nine points and the two cells give six local common vertices. Outside, they agree in two triples, each giving two full label classes of six: $24$. Totals $33$ and $39$.
+
+\emph{Different packets of one group} (not adjacent). Their hyperplanes have different directions and meet in nine points. In each of the $12$ outside packets the two vertices prescribe labels for different triples: two common vertices. Total $9+24=33$.
+
+\emph{Different groups.} Nine common core points. In each home packet one vertex sees four full cells and the other one vertex of each: $4+4$. Of the nine packets of the other three groups, the third packet of their common triple contributes $6e$ and the others two each: $16$. Total $33+6e$.
+\end{proof}
+
+In the language of Section~\ref{sec:packet}, $q=3$, $m=6$, $d=3$, with eigenvalues $12$ and $-6$ of $M$ on cell contrasts.
+
+\section{Cliques, recovery and nongeometry}\label{sec:structure}
+
+\subsection{\texorpdfstring{The coordinate model, $d=2$}{The coordinate model, d=2}}
+
+\begin{lemma}\label{lem:delsarte}
+In a graph of Construction~\ref{con:clique}, every vertex outside a clique $C$ of size $q^2$ has exactly $q$ neighbors in $C$.
+\end{lemma}
+
+\begin{proof}
+$q^2$ is the Delsarte bound $1-k/s$, and a clique meeting it is regular in this sense~\cite{BvM}. Directly: the entries of $M\one_C$ outside $C$ have mean $q$ and, by Theorem~\ref{thm:clique-proof}, mean square $q^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:clique}
+In the coordinate model of Section~\ref{sec:model} with $q\ge3$, no clique of size $q^2$ contains vertices of two different groups. Every edge inside a site, every edge between cells with equal first symbols and every edge incident with $Q$ lies in a clique of size $q^2$.
+\end{theorem}
+
+\begin{proof}
+Suppose a clique $C$ of size $q^2$ meets two groups. A vertex of $C$ in one group sees one vertex of each cell of another group, so $C$ meets every cell in at most one vertex; two vertices of different groups have one common neighbor in $Q$, so $z=|C\cap Q|\le1$.
+
+\emph{Each group meeting $C$ contains exactly $q-z$ vertices of $C$.} Let $v\in C$ lie in group $g$ and let $v'\ne v$ be in its cell. Then $v'\notin C$, it has the same neighbors as $v$ in $g\cup Q$, and none of the vertices of $C$ in other groups. By Lemma~\ref{lem:delsarte} its $q$ neighbors in $C$ are the vertices of $C$ in $g\cup Q$. Hence $q^2=z+(\text{number of groups met})(q-z)$: for $z=0$ exactly $q$ groups occur, and for $z=1$ all $q+1$ groups occur with $t$ vertices each.
+
+\emph{If $C$ misses a packet $P$, then $q$ divides $|C\cap R|$ for every $R$ external to $P$.} Split $P$ into the $q$ label classes towards $R$, of $m$ vertices each; by Lemma~\ref{lem:delsarte} each class sends $mq$ edges to $C$. A vertex of $C$ in $Q$ or in the group of $P$ sees whole cells of $P$, so the same number of vertices in each class. A vertex of $C$ in an external packet $R'\ne R$ sees a label class towards $R'$, which meets each class towards $R$ in $t$ vertices. A vertex of $C$ in $R$ sees one whole class towards $R$. Equal totals force each class to receive the same number of vertices of $C\cap R$.
+
+\emph{$z=0$.} The missed group has empty packets, external to all occupied ones, so each occupied group has its $q$ vertices of $C$ in one packet. Take such a packet $R$ and two more occupied packets $R_1,R_2$ in other groups. The labels of $C\cap R$ towards $R_1$ are constant, and so are those towards $R_2$; subtracting, the difference of two rows of $H$ is constant on the $q$ columns of the cells of $C\cap R$, contradicting row balance ($t<q$).
+
+\emph{$z=1$.} If some packet were empty, every other group would have its $t$ vertices in packets with multiples of $q$, impossible as $0<t<q$. So every packet contains one vertex of $C$. Let $p=(c,d)\in C\cap Q$ and choose $g$ with $\ell_g(p)=0$ (take $g=\infty$ if $d=0$ and $g=-c/d$ otherwise). The $t\ge2$ vertices of $C$ in group $g$ are adjacent to $p$, so they have first symbol $0$, and pairwise adjacent at different sites, so their sites differ by $\delta(0,0)$, the packet direction. They lie in one packet, a contradiction.
+
+\emph{Covering.} Sites are cliques. For a group $g$, a symbol $a$ and a line of $\Sigma$ in direction $\delta(a,a)$, the $t$ cells of symbol $a$ at its sites and the line $\ell_g=a$ of $Q$ form a clique of size $q^2$.
+\end{proof}
+
+For the explicit graphs the remaining edges inside a group are covered as well: if $w_e\in\Sigma$ satisfy $w_e-w_{e'}\in\delta(e,e')$ for $e\ne e'$, then the cells $(g,x+rw_e,e)$ form a clique of size $q^2$ for every site $x$ and $r\in\F_t^\times$. Such points are $(0,0),(0,1),(1,1)$ for Example~\ref{ex:q3} and $(0,0),(1,1),(0,2),(2,1)$ for Example~\ref{ex:q4}. The program \texttt{verify/cliques.py} confirms that the four graph files of orders $153$ and $736$ have $57$ and $196$ cliques of size $q^2$ and that the uncovered edges are exactly the $2\,592$ and $51\,840$ edges between groups.
+
+\begin{proposition}\label{prop:recover}
+In the coordinate model with $q\ge3$ the following are determined by the graph: $Q$ is the set of vertices on no uncovered edge; the groups are the connected components after deleting $Q$ and all uncovered edges; within a group the first symbols are the fibers of $v\mapsto N(v)\cap Q$; the cells are the classes of equal closed neighborhoods in the group and $Q$; and two vertices of a group lie in one packet if and only if their number of common neighbors in another group is a multiple of $m=qt$, and otherwise it is $t^2$.
+\end{proposition}
+
+\begin{proof}
+Every ordinary vertex lies on uncovered edges to other groups, and no vertex of $Q$ does. Inside a group, sites are cliques and the covering cliques of symbols $0$ and $1$ connect sites along the directions $D_0\ne D_2$. The neighbors of $(g,x,a,b)$ in $Q$ form the line $\ell_g=a$. Two vertices of a cell have equal closed neighborhoods in $g\cup Q$, of size $q(qt+1)$, and two of different cells have $q^2$ or $q(t+1)=q^2$ common ones there. In a packet of another group, two vertices of one packet see label classes of one labeling, hence equal or disjoint; two vertices of different packets have $t$ common neighbors in each of the $t$ packets of that group, and $0<t^2<m$.
+\end{proof}
+
+A partial geometry with this point graph would have its lines among the cliques of size $q^2$ (the Delsarte bound) and would cover every edge. Theorem~\ref{thm:clique} rules this out for the graphs on $153$, $736$ and, more generally, for the coordinate model.
+
+\subsection{A spread criterion}
+For general clique cores a different argument applies.
+
+\begin{proposition}\label{prop:spread}
+Let $\Gamma$ be a graph of Construction~\ref{con:clique}. If $\Gamma$ is the point graph of a partial geometry, then the points of $S$ can be partitioned into cliques of size $q$. In particular, if $S$ is the point graph of a generalized quadrangle without a spread, then $\Gamma$ is not the point graph of a partial geometry.
+\end{proposition}
+
+\begin{proof}
+Two vertices of a cell $(g,x)$ have no common neighbor outside $Q\cup g$, since their labels never agree. So the line through them lies in the blow-up of $S$ on $Q\cup g$. A clique of size $q^2$ there consists of whole cells over a clique of $S$, since $S$ has no clique larger than its Delsarte bound $q$; so the line is the blow-up of a $q$-clique $K_x\ni x$ of $S$. Two such cliques $K_x,K_y$ are equal or disjoint, since a common point would give two lines sharing an edge. They cover $\mathcal P\setminus L$, and a $q$-clique other than $L$ meets $L$ in at most one point by Lemma~\ref{lem:S}(c). So their union consists of $\mathcal P\setminus L$ and a set of points of $L$ whose size is divisible by $q$, that is, none or all of $L$; adding $L$ in the first case gives the partition. In a generalized quadrangle the cliques of size $q$ are the lines, so the partition would be a spread.
+\end{proof}
+
+The Hermitian quadrangle $H(3,4)$ has no spread, since a generalized quadrangle of order $(s,t)$ with $s>t^2-t$ has none~\cite[1.8.3]{PT}. The program \texttt{verify/gq\_family.py} also confirms by exhaustive search that none of the $27$ lines of $H(3,4)$ form a spread. Hence no graph on $1225$ vertices from Section~\ref{sec:1225} is the point graph of a $pg(24,10,5)$. For the coordinate model we use Theorem~\ref{thm:clique} instead: $S_\delta$ is only shown to have the parameters of a quadrangle, and the quadrangles $W(t)$ do have spreads~\cite{PT}.
+
+\subsection{\texorpdfstring{The core at $351$ vertices}{The core at 351 vertices}}
+
+\begin{proposition}\label{prop:351-recover}
+In every graph of Section~\ref{sec:351}, call a triangle \emph{marked} if the closed neighborhoods of its three vertices have $39$ common vertices. Every core point lies in exactly ten marked triangles and every outer vertex in exactly one. Consequently the core, the cells and the packets are determined by the graph, and the graph is not vertex-transitive.
+\end{proposition}
+
+\begin{proof}
+A triangle is marked exactly when its three pairwise common closed neighborhoods coincide, each having $39=33+6$ vertices. Each cell is marked: its three vertices have the same $39$ closed neighbors. Each core triangle is marked: it is an affine line $\{x,x+d,x+2d\}$ with $Q(d)=0$ (the core has $\lambda=1$), and every hyperplane containing two of its points contains the third. A core point lies on $10$ such lines, one for each isotropic direction, and in no other marked triangle by the following.
+
+Two core points and an outer vertex: the core parts of the pairwise intersections have $3$ and $9$ points, so they differ. One core point $x$ and two outer vertices: if they are cell mates the core parts have $27$ and $9$ points; otherwise the outer directions differ, and equality would force the nine core points common to the two hyperplanes, an affine plane through $x$, to lie in $N_X[x]=x+\{z:Q(z)=0\}$; after translation by $-x$ this is a totally isotropic plane, contrary to Lemma~\ref{lem:quadric}(a). Three outer vertices: a pair of cell mates forces the third vertex into their cell, the only cell with their $27$ core neighbors; two opposite directions in one packet force the third vertex into that packet, since both full cells lie in the pairwise intersection, and a triangle inside one packet contains cell mates. For three packets $P,R,S$ of different groups, the vertices in $P$ and $R$ have four common closed neighbors in $P$, while the vertices in $R$ and $S$ have two in $P$ if $P,R,S$ is not a triple of the schedule and six if it is. In either case the pairwise intersections differ.
+
+So the marked triangles through outer vertices are exactly the cells, and the core is the set of vertices in ten marked triangles. The direction of a cell is read off its core neighbors (a hyperplane), the cells of one packet with the other direction are those completely joined to it, and this determines the packets.
+\end{proof}
+
+The program \texttt{verify/quadric351.py} confirms the counts $10$ and $1$ on a random member.
+
+\section{Isomorphism classes}\label{sec:count}
+
+\subsection{The coordinate model}
+Fix $\delta$, $H$ and the column bijections. The row bijections and matchings give $(m!)^N(q!)^E$ labeled graphs, where $N=(q+1)t$ is the number of packets and $E=Nm/2$ the number of pairs of packets in different groups. These graphs are pairwise distinct: at a packet $P$ the label classes towards $R$ are the classes of equal neighborhoods in $R$, distinct rows of $H$ give distinct partitions, and then the matchings are determined.
+
+\begin{theorem}\label{thm:bound}
+In the coordinate model with $q\ge3$, the number of isomorphism classes among these labeled graphs is at least
+\[
+ \frac{((m-1)!)^{N}\,(q!)^{E-N}}{|\AGaL(2,q)|\,(t!)^{4(q+1)}} .
+\]
+\end{theorem}
+
+\begin{proof}
+We bound the isomorphisms from a fixed member $\Gamma$ to members of the family. By Proposition~\ref{prop:recover} such an isomorphism maps $Q$ to $Q$ and groups to groups. The sets $N(v)\cap Q$ for $v$ in group $g$ are the lines of class $g$, so the restriction to $Q$ is a collineation of $AG(2,q)$, which also determines the maps on groups and on first symbols: at most $|\AGaL(2,q)|$ choices.
+
+Fix a group and a first symbol $a$. For $e\ne a$ the bipartite graph between the cells of symbols $a$ and $e$ (joined when all their vertices are) is a union of $t$ copies of $K_{t,t}$, one for each line of direction $\delta(a,e)$, and the image directions are prescribed. Choosing two symbols $e\ne e'$ other than $a$, the two line bijections (at most $(t!)^2$ choices) determine the images of all cells of symbol $a$. Doing this for $a=0,1$ determines every other cell $(x,a)$ by its neighbors among the cells of symbols $0$ and $1$, which lie on the lines $x+\delta(a,0)$ and $x+\delta(a,1)$; these meet only in $x$, as $\delta(a,0)\ne\delta(a,1)$. So there are at most $(t!)^{4(q+1)}$ cell maps, and they determine the packet map.
+
+At each packet, the image row of one external packet and the correspondence of its $q$ label classes, at most $m\cdot q!$ choices, determine the map on the packet, since each class meets each cell once. Dividing $(m!)^N(q!)^E$ by $|\AGaL(2,q)|\,(t!)^{4(q+1)}(m\,q!)^N$ gives the claim.
+\end{proof}
+
+Here $|\AGaL(2,q)|=q^2(q^2-1)(q^2-q)e$ for $q=p^e$: $432$, $5760$ and $12\,000$ for $q=3,4,5$. For $q=4$ the bound exceeds $1.62\cdot10^{198}$, and for $q=5$ it exceeds $8.7\cdot10^{821}$.
+
+\subsection{\texorpdfstring{Order $153$}{Order 153}}
+For $q=3$ we fix the choices of Example~\ref{ex:q3} and use the finer structure of $\F_2^2$.
+
+\begin{lemma}\label{lem:rigid153}
+Let $r,c$ be permutations of the rows and columns of the matrix $H$ of Example~\ref{ex:q3}, and $\epsilon\in\F_3^\times$. If
+\begin{equation}\label{eq:rigid}
+ H_{r(i),c(j)}=\epsilon H_{ij}+\rho_i+\gamma_j\qquad\text{for all }i,j
+\end{equation}
+for some $\rho,\gamma$, then $r$ determines $(c,\epsilon)$ and $c$ determines $(r,\epsilon)$. For $c=1$ the only solution is $(r,\epsilon)=(1,1)$, and for $c$ the interchange of the two triples of columns it is $r=(1\;5)$, $\epsilon=-1$.
+\end{lemma}
+
+\begin{proof}
+The five nonzero columns of $H$ have Gram matrix $2J-I$ over $\F_3$, whose kernel is spanned by the all-ones vector; so a linear relation among at most four of them vanishes, and the $21$ sums $c_i+c_j$ ($i\le j$) of two columns are distinct. Subtracting row $0$ removes $\gamma$. Two solutions with the same $r$ would give a map $x\mapsto\pm x+u$ permuting the six columns; a translation $u\ne0$ gives three columns in arithmetic progression and a reflection two pairs with equal sum, both impossible. By the symmetry of $H$ the same holds for rows. The two specific cases are direct substitutions.
+\end{proof}
+
+The program \texttt{verify/rigidity153.py} confirms Lemma~\ref{lem:rigid153} on all $720^2\cdot2$ triples $(r,c,\epsilon)$: there are exactly $720$ solutions, one for each $r$ and one for each $c$.
+
+\begin{theorem}\label{thm:exact153}
+With $\delta$, $H$ and the row and column bijections of Example~\ref{ex:q3}, two choices of the $24$ matchings give isomorphic graphs if and only if they differ by packet translations $b\mapsto b+z_P$ ($z\in\F_3^8$). The number of isomorphism classes is
+\[
+ 2^7\,3^{17}+(2^{24}-2^7)\,3^{16}=722\,215\,156\,269\,312,
+\]
+the first summand counting the classes with automorphism group $C_3$ and the second the asymmetric ones.
+\end{theorem}
+
+\begin{proof}
+Let $\phi$ be an isomorphism between two members. By Proposition~\ref{prop:recover} it preserves $Q$, groups, symbol classes, cells and packets.
+
+\emph{Symbols and $Q$.} In each group symbol $0$ is recognizable: it is the only symbol whose same-symbol edges between distinct cells stay inside packets, as $\delta(0,0)=D_0$ is the packet direction while $\delta(1,1)=D_2$ and $\delta(2,2)=D_1$. So each symbol map is $a\mapsto s_ga$ with $s_g=\pm1$, and the action on $Q$ fixes the origin and is linear: at most $48$ choices.
+
+\emph{Cells.} In group $g$, with $\delta_g=0$ if $s_g=1$ and $\delta_g=1$ if $s_g=-1$, the map on sites is $(j,y)\mapsto(j+v_g+\delta_gy,\,y+w_g)$ over $\F_2$: the images of all three directions are prescribed, every permutation of the four sites is affine, the linear part fixes the horizontal direction and swaps the other two exactly when $s_g=-1$, the vertical translation is common to all symbols because packets are preserved, and comparing cells of symbols $0$ and $e\ne0$ at one site shows that the horizontal translation is common too.
+
+\emph{Labels.} At a packet the label classes towards each external packet are recovered as classes of equal neighborhoods; the induced relabeling of $\F_3$ and the permutation of $b$ in each cell are affine. Comparing coefficients of $b$ gives a common $\epsilon$ and~\eqref{eq:rigid}, with $c$ the induced column permutation and $r$ the induced row correspondence. With the fixed row indexing, $r$ depends only on the group, so the two packets of a group have the same $r$ and, by Lemma~\ref{lem:rigid153}, the same $c$. The cell map then forces $\delta_g=0$, so $c$ is the identity or the interchange of the two triples; the latter gives $r=(1\;5)$, which does not preserve the pairs $\{0,1\},\{2,3\},\{4,5\}$ of rows belonging to one external group, so it is impossible. Hence $c=r=1$, $\epsilon=1$, and all $s_g=1$ and $w_g=0$.
+
+\emph{Groups.} The row indexing forces the group permutation $p$ to satisfy $p(g+1)=p(g)+1$ modulo $4$. As all $s_g=1$, the action on $Q$ preserves $\ell_0+\ell_1+\ell_2+\ell_\infty=\ell_\infty$ (note $\ell_0+\ell_1+\ell_2=3c+3d=0$), so $p(\infty)=\infty$ and $p=1$, and $\phi$ is the identity on $Q$. By~\eqref{eq:rigid} the translations of $b$ are constant on each packet.
+
+\emph{Counting.} Conversely, packet translations act on the family: writing $\pi_{P,R}(x)=s_{PR}x+u_{PR}$ for an orientation $P\to R$, the translation $z$ maps $u_{PR}$ to $u_{PR}+z_R-s_{PR}z_P$. The stabilizer of a member is $\{z:z_R=s_{PR}z_P\}$, of order $3$ if the signs multiply to $+1$ around every cycle of the packet graph $K_{2,2,2,2}$ and of order $1$ otherwise. There are $2^7$ balanced sign patterns, so the number of orbits is
+\[
+ \frac{2^7\,3^{24}\cdot3+(2^{24}-2^7)\,3^{24}}{3^8}=2^7\,3^{17}+(2^{24}-2^7)\,3^{16}.\qedhere
+\]
+\end{proof}
+
+The member of Example~\ref{ex:q3} with identity matchings has automorphism group $C_3$, and the twisted member is asymmetric. As an independent test, \texttt{verify/family153.py} varies the matchings on five pairs of packets, including a triangle, over all $6^5=7776$ choices: the translation orbits number $2\,754$, bliss finds exactly $2\,754$ isomorphism classes, each one orbit, and $243$ members have automorphism group of order $3$, as predicted. The program \texttt{construct/packet/indexed153.py} returns one representative of each class from its index.
+
+\begin{corollary}\label{cor:153rows}
+Varying also the row bijections, there are more than $4.24\cdot10^{33}$ isomorphism classes of $\srg(153,56,19,21)$.
+\end{corollary}
+
+\begin{proof}
+There are $(6!)^8\,6^{24}$ labeled graphs. In the proof of Theorem~\ref{thm:exact153}, everything up to~\eqref{eq:rigid} holds for arbitrary row bijections. An isomorphism is determined by the action on $Q$ (at most $48$), the cell maps (at most $4$ per group), the row correspondences (determined by the column permutations by Lemma~\ref{lem:rigid153}) and the translations of $b$ (at most $3$ per packet). Hence there are at least $(6!)^8\,6^{24}/(48\cdot4^4\cdot3^8)>4.24\cdot10^{33}$ classes.
+\end{proof}
+
+\subsection{\texorpdfstring{Order $351$}{Order 351}}
+
+\begin{theorem}\label{thm:count351}
+The construction of Section~\ref{sec:351} gives more than $2.37\cdot10^{102}$ isomorphism classes of $\srg(351,110,37,33)$.
+\end{theorem}
+
+\begin{proof}
+Fix labeled positions for the $15$ packets, two ordered positions for the directions in each packet, three cells per direction position indexed by $s$, and three vertices per cell indexed by $b$. The choices are: the assignment of the $30$ directions to the positions ($30!$); in each packet a sign $\epsilon$, a bijection from its six triples to the rows, and a permutation $\phi_c$ of $\F_3$ in each cell except the first, with preliminary labels $\phi_c(b)+\epsilon H_{rc}$ ($2\cdot6!\cdot6^5$); and in each triple independent permutations of the labels of its second and third packets ($6^2$ per triple). These give pairwise distinct labeled graphs: the core incidences determine the directions; at each packet the recovered label partitions can be labeled canonically by the first cell, since $H_{r0}=0$, which returns the preliminary labels; and if two lists of choices give the same labels, the permutations $\phi_c$ differ by constants, so the row set of $H$ would agree with a translate of itself or of its negative, which only the trivial translation does: a nonzero stabilizing translation would put a nonzero row and its negative in the row set, impossible as the nonzero rows have their zeros in different positions after the first column, and $-S=S-d$ with $d\ne0$ would make $d$ a row and the sum of two distinct nonzero rows, which has weight three rather than four.
+
+For a fixed member, an isomorphism to a member is determined, by Proposition~\ref{prop:351-recover}, by its action on the core, on the packets, on the two directions of each packet, and on the vertices of each cell. The action on the core maps the $90$ hyperplanes to hyperplanes, so it is affine, $x\mapsto Tx+c$, with $Q(Tx)=\eta Q(x)$ for $\eta=\pm1$: at most $81\cdot2\cdot1440=233\,280$ choices, $1440$ being the order of the orthogonal group of $Q$. The packets are identified with the points of $PG(3,2)$, and the map preserves the groups and the triples, hence all binary lines; it is semilinear over $\F_4$: at most $360=|\Gamma L(2,4)|$ choices. The directions in each packet give at most $2^{15}$ choices, which fix the image of every cell, and the vertices within the $90$ cells give $6^{90}$. Hence the number of classes is at least
+\[
+ \frac{30!\,(2\cdot6!\cdot6^5)^{15}\,36^{30}}{233\,280\cdot360\cdot2^{15}\,6^{90}}=\frac{30!\,155\,520^{15}}{233\,280\cdot360}>2.37\cdot10^{102}.\qedhere
+\]
+\end{proof}
+
+\subsection{\texorpdfstring{Order $1225$}{Order 1225}}
+The two graphs on $1225$ vertices have automorphism groups of orders $5$ and $1$, certified by color refinement in \texttt{construct/triples1225/distinguish.py} and by bliss. In particular they are not isomorphic. Random members with random packet partitions, designs and labels are pairwise non-isomorphic in all our samples (\texttt{verify/gq\_family.py}). We have no recovery statement analogous to Proposition~\ref{prop:recover} for $d=3$, which would give a lower bound like those for the other orders. The proof of Theorem~\ref{thm:clique} does not carry over: in the case $z=0$ the packets $R,R_1,R_2$ may form a block of the design, and then the two labelings compared there coincide. The conclusion of that theorem does hold in both graph files: their $157$ cliques of size $25$ cover every edge except the $120\,000$ edges between groups (\texttt{verify/cliques.py}).
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Further members of Theorem~\ref{thm:clique-core}]
+The theorem needs a generalized quadrangle of order $(t,\tau)$ with $t=q-1=\tau(d-1)$. Among the known quadrangles~\cite{PT} this gives:
+\begin{itemize}
+\item $\tau=t$, $d=2$: $q$ and $q-1$ prime powers, that is $q=3,4,5,8,9,17,32,128,257,\dots$; $n=153,736,2425,28288,51921,\dots$; all ingredients exist.
+\item $H(3,r^2)$ of order $(r^2,r)$, $d=r+1$: this needs $q=r^2+1$ to be a prime power, so $r=2,4,16,256$ and $q=5,17,257,65537$. For $q=5$ this is the graph on $1225$ vertices. For $q=17$, $n=333\,217$, one needs a $GH(17,4)$ over $\mathbb Z_{17}$ and a group divisible design with $18$ groups of $16$ and blocks of size $5$; we do not know whether they exist.
+\item The dual of $H(4,4)$, of order $(8,4)$, with $q=9$ and $d=3$: $\srg(26001,2960,367,333)$, if a $GH(9,4)$ over a group of order $9$ exists; the design, with $10$ groups of $8$ and blocks of size $3$, exists by Hanani's theorem~\cite{Han75}.
+\item $\tau=1$: grids, giving the parameters of Latin square graphs.
+\end{itemize}
+Within Brouwer's table (at most $1300$ vertices) the only new parameter sets are therefore $153$, $736$ and $1225$.
+\end{remark}
+
+\begin{remark}[Which open rows can the packet lemma reach?]
+For a row with eigenvalues $r>0>s$, the lemma requires $m=-s-1$ and $d=1+(r+1)/m$ to be integers with $d\ge2$. Of the parameter sets marked open in a copy of the table taken on 9 December 2026, $492$ pass this test. Requiring in addition a clique core of size $q^2$ for a prime power $q\mid m$ leaves eight: $(153,56,19,21)$, $(736,195,50,52)$ and $(1225,264,63,55)$, constructed here; $(352,195,114,100)$ and $(352,171,90,76)$, which would need a $2$-$(21,6,1)$ design (impossible by Fisher's inequality); $(640,355,210,180)$ and $(640,315,170,140)$, which would need a non-integral number of blocks; and $(171,50,13,15)$, which would need three groups of three packets around a $9$-clique, a configuration not of the form of Construction~\ref{con:clique}, and remains open. Rows with larger cores, like $351$, are not restricted by this count; they need a core graph satisfying the quotient condition, as the Brouwer--Haemers graph does.
+\end{remark}
+
+\begin{remark}[The Wallis--Fon-Der-Flaass construction]\label{rem:wfdf}
+In the construction of Wallis~\cite{Wal71}, made prolific by Fon-Der-Flaass~\cite{FDF02} and generalized by Muzychuk~\cite{Muz07}, copies of an affine design are attached to the points of a Steiner $2$-design, or in Muzychuk's version of a partial linear space, and two copies on a common line are joined by matching the blocks of one parallel class in each. Our packets play the role of the copies. By (L2) the label classes at a packet are the blocks of a resolvable design whose parallel classes are indexed by the blocks of the schedule through the packet, with blocks from different classes meeting in $m/q$ points; the group divisible design is a partial linear space; and packets in a common block are joined by matching label classes. The new ingredients are the core, the cells, which are cliques, and the adjacency inside a group, which is constant on cells but not empty: a blown-up generalized quadrangle in Theorem~\ref{thm:clique-core} and the hyperplanes of the Brouwer--Haemers graph in Theorem~\ref{thm:351}. As the four parameter sets of Table~\ref{tab:rows} were open in~\cite{BrT}, they do not arise from the earlier constructions.
+\end{remark}
+
+\begin{remark}[A limit at order $925$]
+The clique-core counting extends to sites in which every vertex has $pq$ neighbors in each other site. The case $q=5$, $p=2$ leads to the open row $\srg(925,384,158,160)$, with $37$ sites: $Q$ and six groups of six sites. The note \texttt{construct/packet/bridge925/README.md} shows that local matrices of order $35$ and individual links of order $75$ exist, but that the links cannot be assembled if each group is split into two packets and the contributions of different external packets are orthogonal at each packet. This excludes one ansatz, not the graph.
+\end{remark}
+
+\begin{remark}[Designs]
+For $d=2$ we have $\lambda=\mu-2$, so the closed neighborhoods are the blocks of symmetric designs with a polarity for which every point is absolute: $2$-$(153,57,21)$, $2$-$(736,196,52)$ and $2$-$(2425,505,105)$. We have not found earlier constructions of symmetric designs with these parameters; Gjergji~\cite{Gje09} studies a putative $2$-$(153,57,21)$ design under prescribed automorphism groups.
+\end{remark}
+
+\begin{remark}[Partial geometries]
+The existence of $pg(8,6,3)$, $pg(15,12,4)$ and $pg(24,10,5)$ remains open. In our graphs on $153$ and $736$ vertices, $2\,592$ of the $4\,284$ and $51\,840$ of the $71\,760$ edges lie in no clique of size $q^2$, whereas in a point graph every edge lies on a line.
+\end{remark}
+
+\section*{Data and verification}
+
+The repository \url{https://github.com/dylan-plummer/srg-labeled-packets} contains the eighteen graph files (orders $153$, $351$, $736$ and $1225$, two graphs each, the graph of order $2425$, and all complements) in \texttt{graphs/}; the four original construction packages with their programs, proofs and recorded outputs in \texttt{construct/}; and independent checks in \texttt{verify/}, written from the text without code from \texttt{construct/}:
+\begin{itemize}
+\item \texttt{construction.py} implements the coordinate model of Section~\ref{sec:model}, and \texttt{rebuild.py} rebuilds the ten graph files of orders $153$, $736$ and $2425$ bit for bit and checks their parameters;
+\item \texttt{gq\_family.py} implements Construction~\ref{con:clique} with arbitrary strongly regular $S$, packet partitions, designs and labels, checks Theorem~\ref{thm:clique-proof} on $W(2)$, $W(3)$, $Q(4,3)$, $H(3,4)$ and grids, confirms that $H(3,4)$ has no spread, and compares random members of order $1225$;
+\item \texttt{quadric351.py} implements Section~\ref{sec:351} with randomized choices, checks Lemma~\ref{lem:quadric}, Theorem~\ref{thm:351-proof} and Proposition~\ref{prop:351-recover}, and compares random members;
+\item \texttt{files.py} checks the parameters, complements and automorphism group orders of all eighteen files;
+\item \texttt{gh\_formula.py}, \texttt{cliques.py}, \texttt{rigidity153.py}, \texttt{family153.py}, \texttt{random\_members.py} and \texttt{bounds.py} check Proposition~\ref{prop:gh}, Theorem~\ref{thm:clique} (and its conclusion for the files of order $1225$), Lemma~\ref{lem:rigid153}, Theorem~\ref{thm:exact153} on a subfamily, random members of the coordinate model, and all counts.
+\end{itemize}
+\texttt{verify\_all.sh} runs all checks.
+
+\section*{Use of AI}
+The construction on $736$ vertices was found by GPT~6.3 Astra (OpenAI). The construction on $153$ vertices was then found independently by GPT~6.3 Astra and by Claude Opus~5.5 (Anthropic). The generalization to all consecutive prime powers with the explicit generalized Hadamard matrices, the constructions on $1225$ and $351$ vertices, the packet lemma, the classification of Theorem~\ref{thm:exact153}, the bound of Theorem~\ref{thm:count351} and the analysis at order $925$ were found by GPT~6.3 Astra. Claude Opus~5.5 found the description through generalized quadrangles in Theorem~\ref{thm:clique-core}, the general spread criterion of Proposition~\ref{prop:spread} and the collineation bound of Theorem~\ref{thm:bound}, carried out the independent audit, wrote the programs in \texttt{verify/} and the figures, and drafted this text. The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bose63} R.~C. Bose, Strongly regular graphs, partial geometries and partially balanced designs, \emph{Pacific J. Math.} \textbf{13} (1963), 389--419; doi:10.2140/pjm.1963.13.389.
+\bibitem{BH92} A.~E. Brouwer and W.~H. Haemers, Structure and uniqueness of the $(81,20,1,6)$ strongly regular graph, \emph{Discrete Math.} \textbf{106/107} (1992), 77--82.
+\bibitem{BrT} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, tables for $151$--$200$, $351$--$400$, $701$--$750$ and $1201$--$1250$ vertices, accessed 17 December 2026.
+\bibitem{BvM} A.~E. Brouwer and H.~Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and its Applications \textbf{182}, Cambridge University Press, 2022; doi:10.1017/9781009057226.
+\bibitem{FDF02} D.~G. Fon-Der-Flaass, New prolific constructions of strongly regular graphs, \emph{Adv. Geom.} \textbf{2} (2002), 301--306.
+\bibitem{Gje09} R.~Gjergji, On the symmetric block design with parameters $(153,57,21)$, \emph{Le Matematiche} \textbf{64} (2009), no.~1, 147--159.
+\bibitem{Han75} H.~Hanani, Balanced incomplete block designs and related designs, \emph{Discrete Math.} \textbf{11} (1975), 255--369.
+\bibitem{Ion99} Y.~J. Ionin, Symmetric subdesigns of symmetric designs, \emph{J. Combin. Math. Combin. Comput.} \textbf{29} (1999), 65--78.
+\bibitem{Muz07} M.~Muzychuk, A generalization of Wallis--Fon-Der-Flaass construction of strongly regular graphs, \emph{J. Algebraic Combin.} \textbf{25} (2007), 169--187; doi:10.1007/s10801-006-0030-7.
+\bibitem{PT} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., EMS Series of Lectures in Mathematics, European Mathematical Society, Z\"urich, 2009; doi:10.4171/066.
+\bibitem{Seb80} J.~Seberry, A construction for generalized Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{4} (1980), 365--368.
+\bibitem{Wal71} W.~D. Wallis, Construction of strongly regular graphs using affine designs, \emph{Bull. Austral. Math. Soc.} \textbf{4} (1971), 41--49; corrigenda \textbf{5} (1971), 431.
+\end{thebibliography}
+
+\end{document}

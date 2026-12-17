@@ -1,0 +1,14 @@
+srg351_110_37_33.g6 c05801e197453d409d60fed59570714bf4fe9ede31c587ba9fa7f9d81eec440e
+  351 vertices of degree 110. 19305 edges with 37 common neighbors each.
+  42120 nonedges with 33 common neighbors each. 61425 pairs checked.
+srg351_240_162_168.g6 7f87d7a3d563c0f7474bbdcb5f5e7aab77db91c5174fe5e5be5ec94af8ec85f4
+  351 vertices of degree 240. 42120 edges with 162 common neighbors each.
+  19305 nonedges with 168 common neighbors each. 61425 pairs checked.
+Exact complement check passed.
+srg351_110_37_33_twist.g6 110bf561bf8cc617cef1ef6a7c830057373486ea63034cfcc85bb657ed651a71
+  351 vertices of degree 110. 19305 edges with 37 common neighbors each.
+  42120 nonedges with 33 common neighbors each. 61425 pairs checked.
+srg351_240_162_168_twist.g6 836c718608f8ec17d1ef4c9d8d997ac028d9c6064cf116a28a02b346023dfc3b
+  351 vertices of degree 240. 42120 edges with 162 common neighbors each.
+  19305 nonedges with 168 common neighbors each. 61425 pairs checked.
+Exact complement check passed.

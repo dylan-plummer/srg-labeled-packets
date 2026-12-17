@@ -1,0 +1,19 @@
+Profiles and first failing test: 0 norm, 1 area, 2 square class, 3 pass [(0, 5737), (1, 9), (2, 286), (3, 4), (4, 1)]
+Compatibility matrix A,B,C,D versus A,B,C,D,T [[0, 0, 30, 0, 0], [0, 0, 12, 0, 0], [12, 4, 0, 0, 10], [0, 0, 0, 0, 3]]
+Every surviving matrix has the model form up to independent row and column permutations
+Number of C profiles 1 cell counts {}
+Number of C profiles 2 cell counts {}
+Number of C profiles 3 cell counts {0: 10}
+Number of C profiles 4 cell counts {}
+Number of C profiles 5 cell counts {6: 60, 10: 30}
+Number of C profiles 6 cell counts {1: 15, 2: 270, 3: 10, 6: 200, 15: 5}
+Words 107 rank 73 augmented rank 74
+Words 38 rank 36 augmented rank 37
+Words 48 rank 48 augmented rank 49
+Words 284 rank 149 augmented rank 150
+Words 95 rank 76 augmented rank 77
+Words 99 rank 74 augmented rank 75
+Words 38 rank 38 augmented rank 39
+Words 35 rank 32 augmented rank 33
+Words 89 rank 73 augmented rank 74
+Words 66 rank 66 augmented rank 67

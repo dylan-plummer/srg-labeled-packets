@@ -1,0 +1,5 @@
+srg153_56_19_21.g6 a87015c96e82d9b078f5fcef1886303768f5f61bd641d33027084cffcfa3c819
+Bliss automorphism group order 3
+Uniform translation on the final symbol generates this group
+srg153_56_19_21_twist.g6 59b378fd0fc0af6b022e612feb5356481ee71c6cba0ecd91b84dbba37982465e
+Bliss automorphism group order 1

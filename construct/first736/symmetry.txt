@@ -1,0 +1,5 @@
+srg736_195_50_52.g6 SHA256 c518f0096e3523df6d39dd8935cb4b9815903bf4ca96a4e49ae17fc54ef97b06
+Automorphism group order 4
+All three nonidentity translations on the last coordinate verified
+twist_195.g6 SHA256 bb9139aa3020104393bdc3db57605df5d1ada0c5dd02d9415738bde63f77749f
+Automorphism group order 1

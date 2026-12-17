@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs}
+\definecolor{navy}{HTML}{143650}
+\definecolor{teal}{HTML}{006662}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hd}[1]{\par\smallskip{\color{teal}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[2]{\noindent{\color{teal}\sffamily\bfseries #1}\hfill{\sffamily 17 December 2026}\par
+{\color{navy}\Large\bfseries #2}\par\smallskip}
+\begin{document}
+\titleline{01 \quad / \quad CONSTRUCTION}{Strongly regular graphs from consecutive prime powers}
+\textbf{Theorem.} Suppose $q$ and $t=q-1$ are prime powers, $q\ge3$. Put $m=qt$ and
+\[
+ n=q^2(1+(q+1)t^2),\quad k=q^2-1+q(q+1)t^2,\quad \mu=q^2+qt^2.
+\]
+There exists an $\operatorname{srg}(n,k,\mu-2,\mu)$. None of the graphs in the construction below is the point graph of a partial geometry $pg(q^2-1,m,q)$.
+
+\begin{center}
+\begin{tabular}{rrrrrrl}
+\toprule
+$q$ & $n$ & $k$ & $\lambda$ & $\mu$ & $m$ & Complement parameters\\
+\midrule
+3 & 153 & 56 & 19 & 21 & 6 & $(153,96,60,60)$\\
+4 & 736 & 195 & 50 & 52 & 12 & $(736,540,396,396)$\\
+5 & 2425 & 504 & 103 & 105 & 20 & $(2425,1920,1520,1520)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows were marked \emph{?} in Brouwer's tables for \href{https://aeb.win.tue.nl/graphs/srg/srgtab151-200.html}{151--200} and \href{https://aeb.win.tue.nl/graphs/srg/srgtab701-750.html}{701--750} vertices on 17 December 2026. The theorem assumes both prime powers. It makes no assertion that infinitely many such pairs exist.
+
+\hd{Two affine planes and one matrix}
+Take a distinguished clique $Q=\F_q^2$. Use the $q+1$ linear forms $\ell_g(c,d)=c+gd$ for $g\in\F_q$ and $\ell_\infty(c,d)=d$. For each form take a group of ordinary vertices
+\[
+       (g,x,a,b),\qquad x=(j,y)\in\F_t^2,\qquad a,b\in\F_q .
+\]
+Fixing $g,x$ gives a \emph{site}, fixing $g,x,a$ gives a \emph{cell}, and fixing $g,y$ gives a \emph{packet}. Number field elements from zero with zero first. Index the $q$ directions of $\F_t^2$ by these $q$ symbols, starting with the horizontal direction $D_0$. Write $a\boxplus e$ for addition of their indices modulo $q$. Other sums use the indicated field.
+
+\textbf{Within a group}, join distinct vertices with sites $x,x'$ and first symbols $a,e$ precisely when $x'-x\in D_{a\boxplus e}$. Each direction contains zero, so every site is a clique. Join $(c,d)\in Q$ to an ordinary vertex when $\ell_g(c,d)=a$.
+
+\textbf{Between groups}, use an $m\times m$ generalized Hadamard matrix $H$ over $(\F_q,+)$. Differences of any two distinct rows, or columns, take each value $t$ times. Page 3 gives a field formula. Each packet $P$ contains $m$ cells and has $m$ external packets $R$, meaning packets in other groups. Assign the rows bijectively to these $R$ and the columns bijectively to the cells. On cell $C$ of $P$ use the label
+\[
+              L_{P,R}(v)=b+H_{\mathrm{row}_P(R),\,\mathrm{col}_P(C)}.
+\]
+For each unordered external pair choose any permutation $\pi_{P,R}$ of $\F_q$, using its inverse backwards. Join $v\in P$ and $w\in R$ when
+\[
+              \pi_{P,R}(L_{P,R}(v))=L_{R,P}(w).
+\]
+All choices of row orders, column orders and permutations work independently.
+\newpage
+\titleline{02 \quad / \quad PROOF OF EXISTENCE}{The closed neighborhoods form a symmetric design}
+Write $M=I+A$, where $A$ is the adjacency matrix. Each vertex sees its own $q^2$ vertices and $q$ in every other site, counting $Q$ as one site. For a vertex in $Q$, each symbol occurs $q$ times at each ordinary site. Within a group a nonzero site difference fixes the first symbol, and between groups there is one neighbor per cell. Thus $M$ has row sum $k+1$.
+
+\hd{Two uses of balance}
+\textbf{Looking out of one packet.} Each label class has size $m$, one vertex per cell. Two distinct vertices in one cell have different labels towards every external packet. For two vertices in different cells of the same packet, column balance gives exactly $t$ external packets in which the labels agree. They have $tm=qt^2$ common neighbors outside their group and $Q$.
+
+\textbf{Looking into one packet.} Two vertices in distinct packets have exactly $t$ common neighbors in any packet external to both. There the two prescribed labels use distinct rows. Their difference selects $t$ columns by row balance, and in each of these columns the last coordinate is determined.
+
+\hd{Four intersection counts}
+\textbf{Both vertices in $Q$.} Two distinct points agree in just one affine coordinate. They share $q^2$ vertices in $Q$ and $q$ at each of the $t^2$ sites in the corresponding group.
+
+\textbf{One in $Q$, one in group $g$.} Their closed neighborhoods meet in $q$ vertices of $Q$. In $g$ the point of $Q$ fixes a first symbol, and the ordinary vertex sees that symbol on a line of $t$ sites. At each site in the other $q$ groups one symbol is prescribed and then the other is forced. This gives $q+qt+qt^2=\mu$.
+
+\textbf{Both in group $g$.} For a specified first symbol $e$ the sites seen by a vertex with first symbol $a$ form the line $x+D_{a\boxplus e}$. If the two first symbols differ, the two lines meet once for each $e$, giving $q^2$ common vertices and none in $Q$. At different sites with the same symbol, the two lines coincide for one $e$ and are otherwise disjoint, giving $qt+q=q^2$ including $Q$.
+
+In either case add $qt^2$ outside the group and $Q$. For vertices in one packet this follows by column balance. For different packets there are $m$ external packets contributing $t$ each. Finally, vertices in a single cell already share $q^2 t+q=\mu$ inside the group and $Q$, with none outside.
+
+\textbf{In distinct groups.} There is one common vertex in $Q$. In either endpoint group the local vertex sees $qt$ cells, and the other vertex selects one member of each. There are $t^2$ packets in the remaining $t$ groups. The sum is $1+2qt+t^3=\mu$.
+
+\hd{Conclusion}
+As $k+1-\mu=m^2$, the intersection counts give
+\[
+ M^2=m^2 I+\mu J,\qquad A^2=(m^2-1)I-2A+\mu J.
+\]
+This proves the graph parameters. The rows of $M$ give a symmetric $2$-$(n,k+1,\mu)$ design. The symmetry and unit diagonal give a polarity with every point absolute.
+\newpage
+\titleline{03 \quad / \quad INGREDIENTS}{A field formula and an explicit 153-vertex graph}
+\hd{The generalized Hadamard matrix}
+The existence of $GH(q,q-1)$ for consecutive prime powers is classical. See \href{https://documents.uow.edu.au/~jennie/WEBPDF/081_1980.pdf}{Seberry (1980)} and \href{https://combinatorialpress.com/article/jcmcc/Volume\%20029/vol-029-paper\%204.pdf\#page=5}{Ionin, Remark 2.11}. We give a direct version here to specify all ingredients.
+
+Choose any bijection $f:\F_t\to\F_q^\times$ and write $u_x=f^{-1}(x)$ for nonzero $x$. Index rows by $(x,i)$ and columns by $(y,j)$ in $\F_q\times\F_t$. Use
+\[
+ H_{(x,i),(y,j)}=
+ \begin{cases}
+ y(1+f(i))&x=0,\\
+ x(1+f(j))&y=0,\\
+ x+y+f(i+u_x u_y)\,f(j)&xy\ne0 .
+ \end{cases}
+\]
+Compare two rows $(x,i),(x',i')$ in blocks of $t$ columns indexed by $y$.
+
+If $x=x'=0$, the difference runs through the field as $y$ varies, each value repeated $t$ times. If $x=x'\ne0$, the zero block gives $t$ zeros and each other block gives all nonzero elements once.
+
+If $x,x'$ are nonzero and distinct, in each block the difference is $x-x'$ plus a multiple of $f(j)$. The coefficient is nonzero for $y=0$. Among the other blocks it vanishes just once, when $i-i'=(u_{x'}-u_x)u_y$. This gives $t$ copies of $x-x'$ and $t$ copies of every other element.
+
+If $x\ne0$ and $x'=0$, the zero block gives every value except $x$ once. A nonzero block gives every value except $x-yf(i')$ once. The omitted values are all distinct, proving row balance.
+
+For column balance apply each nontrivial additive character entrywise. The square matrix obtained has orthogonal rows of equal norm and hence orthogonal columns. Thus the multiplicities in each column difference have all nonconstant Fourier coefficients zero, so are constant.
+
+\hd{The 153-vertex example}
+For $q=3$ use the following normalized matrix instead. Its differences can be checked by inspection, so pages 1--2 and this display suffice for existence.
+\[
+ H=\begin{pmatrix}
+0&0&0&0&0&0\\0&0&1&1&2&2\\0&1&0&2&1&2\\
+0&1&2&0&2&1\\0&2&1&2&0&1\\0&2&2&1&1&0
+\end{pmatrix},
+\qquad (D_0,D_1,D_2)=(\langle(1,0)\rangle,\langle(0,1)\rangle,\langle(1,1)\rangle).
+\]
+Number groups $0,1,2,3$ with $3$ denoting $\infty$. Number rows and columns from zero. For $P=(g,y)$ and $R=(h,w)$, use row $2([h-g]_4-1)+w$ at $P$, where $[h-g]_4\in\{1,2,3\}$. Use column $3j+a$ on the cell at site $(j,y)$ with first symbol $a$.
+
+Take all permutations to be identities. For a second example change just the map between $(0,0)$ and $(1,0)$ to $b\mapsto-b$. Pages 5--6 distinguish these graphs and classify all choices for this indexing.
+\newpage
+\titleline{04 \quad / \quad RECONSTRUCTION}{The graph remembers its packets}
+Call an edge \emph{covered} when some clique of size $q^2$ contains it. Each such clique $C$ meets the neighborhood of every outside vertex in $q$ vertices. Indeed, the entries of $M\one_C$ off $C$ have mean $q$ and variance zero by their sum $(k+1)q^2-q^4$ and sum of squares $m^2 q^2+\mu q^4-q^6$.
+
+\hd{A clique of size $q^2$ cannot meet two ordinary groups}
+Suppose otherwise. Its intersection with any ordinary cell has size at most one, since a vertex of a different group sees one point there. Also $z=|C\cap Q|\le1$ because two vertices from different groups have just one common neighbor in $Q$.
+
+Each occupied group contains exactly $q-z$ vertices of $C$. Choose a clique vertex there and a second vertex of its cell. The second vertex has the same closed neighborhood in the group and $Q$, and sees no clique vertex in any other group since each selects the first vertex in this cell. Its $q$ neighbors in $C$ give the assertion.
+
+\textbf{Empty packet lemma.} If $P$ misses $C$, then $q$ divides $|C\cap R|$ for each external packet $R$. Indeed, split $P$ into the $q$ classes of $L_{P,R}$. Each sends $mq$ edges to $C$. Vertices of $C$ in $Q$ or the group of $P$ contribute equally to the classes since they see whole cells. A clique vertex in any other external packet contributes $t$ to each class by row balance. Each clique vertex of $R$ contributes $m$ to one class. Equal totals prove divisibility.
+
+If $z=0$, exactly $q$ groups occur. Applying the lemma in the missing group puts all $q$ clique vertices of each occupied group in one packet. In one such packet, the labels towards two other occupied packets must each be constant on the $q$ clique vertices. Subtracting cancels $b$ and forces a single row difference in $q$ distinct columns, impossible since $t<q$.
+
+If $z=1$, all $q+1$ groups occur with $t$ vertices each. The lemma forbids an empty packet, so every packet has one vertex of $C$. For $(c,d)\in Q\cap C$ choose $g$ with $\ell_g(c,d)=0$. The $t$ vertices of $C$ in that group have symbol zero and their sites are on a horizontal line. This puts them in the same packet, a contradiction.
+
+\hd{Recovery from adjacency}
+Every edge between groups is therefore uncovered, ruling out the claimed partial geometry. Every edge incident with $Q$ is covered. Besides $Q$ itself, take the $t$ cells with symbol $a$ on a line of direction $D_{a\boxplus a}$ and the $q$ points with $\ell_g=a$. These form a clique of size $q^2$. Thus $Q$ consists of the vertices incident with no uncovered edge.
+
+After deleting $Q$ and all uncovered edges, the components are the groups. Sites are cliques, and the covered lines for $a=0,1$ connect sites along two distinct directions. In a group the neighbors in $Q$ distinguish first symbols. Equal closed neighborhoods restricted to the group and $Q$ distinguish cells by page 2. Two vertices of the group have a multiple of $m$ common neighbors in a specified other group if in the same packet, and exactly $t^2$ otherwise. Since $0<t^2<m$, this recovers the packets.
+\newpage
+\titleline{05 \quad / \quad RIGIDITY AT 153}{Only translations survive the fixed row order}
+Fix the matrix, directions and indexing on page 3, varying only the 24 permutations. Consider an isomorphism between two such graphs. We first give the restrictions from the recovered groups, packets and cells. These restrictions also hold if the row orders vary.
+
+\hd{The cell map}
+Within each group symbol $0$ is recognizable. It alone has its same-symbol edges between distinct cells inside packets, because only $D_{0\boxplus0}$ is horizontal. Hence the symbol map has form $a\mapsto s_g a$ with $s_g=\pm1$ in $\F_3$. The action on $Q$ has at most $4\cdot3\cdot2^2=48$ choices, since the images of two independent forms and their signs determine it. The image groups and all symbol maps are determined by this action.
+
+Write $\delta_g=0$ for $s_g=1$ and $\delta_g=1$ for $s_g=-1$. In group $g$ the cell map on sites for each symbol has the form
+\[
+                  (j,y)\longmapsto(j+v_g+\delta_g y,\ y+w_g)
+                   \qquad\text{over }\F_2 .
+\]
+Indeed, for each symbol $a$, the bipartite graphs to either other symbol $e$ give the two lines of direction $D_{a+e}$ as the components on that side. Same-symbol adjacency gives the third direction. Hence all three direction images are prescribed. Every permutation of the four sites is affine since $|\operatorname{AGL}(2,2)|=24$. The linear part fixes the horizontal direction and interchanges the other two exactly when $s_g=-1$. The vertical translation is common by packet recovery. For cells at the same site of symbols $0$ and $e\ne0$, adjacency and equal image heights force equal image sites. Thus the horizontal translation is common as well.
+
+\hd{Rigidity of the six labels}
+At a packet let $c$ be the permutation of its six columns and $r$ the correspondence between its six rows and their images. For any external packet the three classes of the row are recovered as equal neighborhoods in that packet. Their relabelling and each cell's permutation of $b$ are affine over $\F_3$. Comparing the coefficient of $b$ in every cell and row gives a common nonzero slope $\epsilon$, and
+\[
+          H_{r(i),c(j)}=\epsilon H_{ij}+\rho_i+\gamma_j.                 \tag{1}
+\]
+Here $\rho_i$ is the translation on row labels and $-\gamma_j$ is the translation in cell $j$.
+
+In (1), fixing $r$ determines $c$ and $\epsilon$ uniquely if a solution exists, and conversely. To see this, the six columns of $H$ have all 21 unordered pair sums distinct, including repetitions. Indeed the five nonzero columns have Gram matrix $2J-I$ modulo three, of kernel spanned by the all-ones vector. A relation supported on at most four of them must vanish. The same holds for the rows by symmetry.
+
+Eliminate the column offsets by subtracting row zero, using the row ordering $r$. Two solutions for the same $r$ would give a symmetry of the six original column vectors of the form $x\mapsto\pm x+u$. A nonzero translation gives a three-term arithmetic progression. A reflection gives at least two pairs with the same sum. Both contradict distinct pair sums. Transposition proves the converse.
+\newpage
+\titleline{06 \quad / \quad CLASSIFICATION}{Counting graphs at order 153}
+\hd{Fixed row assignments}
+At the two packets of a group $g$ the row permutation $r$ is the same. Indeed, the row index depends only on $g$ and the external packet. Hence the column permutation $c$ must also be the same by page 5. The cell map there forces $\delta_g=0$ for every group. Thus $c$ is the identity or the interchange of the two triples of columns.
+
+For the identity, (1) has $r=1$ and $\epsilon=1$. For the interchange, (1) has $r=(1\,5)$ and $\epsilon=-1$ with indices starting at zero. These statements follow by direct substitution in the matrix on page 3, subtracting the first row and column and adding back the corner. The second possibility breaks the partition into row pairs $\{0,1\},\{2,3\},\{4,5\}$ given by external groups. It is impossible. Thus every $c$ and $r$ is the identity.
+
+If $p$ is the permutation of groups, the row indices now give $p(g+1)=p(g)+1$ modulo four and $w_g=0$. The signs $s_g$ are all positive, so the action on $Q$ preserves the sum of the four forms, which equals $\ell_3$. Hence $p(3)=3$ and $p$ is the identity. Two forms determine every point of $Q$. Finally (1) forces the translations on $b$ to be constant within each packet. These independent packet translations all act on the family.
+
+\hd{The exact count}
+The graph joining external packet pairs is $K_{2,2,2,2}$, with eight vertices and 24 edges. Orient its edges arbitrarily and write each matching as $x\mapsto s_{PR}x+u_{PR}$ over $\F_3$. Packet translations $b\mapsto b+z_P$ leave the edge signs fixed and change the offsets by
+\[
+                 u_{PR}\longmapsto u_{PR}+z_R-s_{PR}z_P .
+\]
+The kernel is given by $z_R=s_{PR}z_P$. It has size three if the signs multiply to $+1$ on every cycle, and size one otherwise, by propagation from a root. There are $2^7$ sign patterns of the first kind, obtained by placing signs on vertices up to simultaneous reversal. Thus the exact number of isomorphism classes with this fixed indexing is
+\[
+             2^7\,3^{17}+(2^{24}-2^7)3^{16}
+             =\boxed{722\,215\,156\,269\,312}.
+\]
+The first summand has automorphism group $C_3$, the second has trivial group. The two examples on page 3 realize these two cases since any edge is on a triangle.
+
+\hd{Allowing arbitrary row assignments}
+Each packet has $6!$ row orders. Different assignments give distinct labelled graphs because the label partitions are recovered from external neighborhoods and different rows induce different partitions. For each of at most $48\cdot4^4$ cell maps, (1) gives at most one row map at each packet. Once $\epsilon$ is fixed there are at most three choices of cell translations per packet, since the offsets in (1) are unique up to a common shift. We therefore obtain at least
+\[
+          \frac{(6!)^8\,6^{24}}{48\cdot4^4\cdot3^8}>4.24\cdot10^{33}
+\]
+isomorphism classes with the same $H$ and cell indexing.
+\newpage
+\titleline{07 \quad / \quad EXTENSIONS}{More graphs at order 736 and beyond}
+\hd{Varying the row order at every packet}
+Fix the directions, matrix and column order. Write $B=(q+1)t$ for the number of packets, $E=Bm/2$ for the number of external pairs. Varying row assignments and matchings yields exactly
+\[
+                         (m!)^B (q!)^E
+\]
+labelled graphs. Indeed the equal-neighborhood partitions at a packet recover its assigned rows, as distinct rows differ nonconstantly. All classes are nonempty, so the edges recover each permutation as well.
+
+Here is a uniform upper bound on the number of labelled images of one graph in this family. The action on $Q$ and the groups has at most $(q^2)!(q+1)!$ choices. This fixes all first-symbol maps. For one first symbol $a$, the cells with that symbol are indexed by the $t^2$ sites. For $e\ne a$ the bipartite adjacency between cells of symbols $a$ and $e$ is a union of $t$ copies of $K_{t,t}$, one for each line of direction $D_{a\boxplus e}$.
+
+Choose two distinct $e$ different from $a$. The images of the two line partitions are prescribed by the symbols. The two line bijections, with at most $(t!)^2$ choices, determine the image of every site of symbol $a$ by intersection. Do this for $a=0$ and $a=1$. Each remaining cell is then forced by its neighbors among these two symbols, since the two resulting lines have different directions. The cell maps contribute at most $(t!)^{4(q+1)}$ choices in total. Page 4 shows the packet map is then known.
+
+At each packet choose one source row, its image row and the correspondence of its $q$ label classes. Only the latter two choices cost anything, at most $m\cdot q!$ per packet. Each class meets every cell in one vertex, so this determines the vertex map on that packet. Consequently the number of isomorphism classes is at least
+\[
+               \frac{((m-1)!)^{B}\,(q!)^{E-B}}
+                    {(q^2)!\,(q+1)!\,(t!)^{4(q+1)}}.
+\]
+At $q=4$ this gives $(11!)^{15}\,24^{75}/(16!\,5!\,36^{10})>3.71\cdot10^{186}$. This extends the earlier lower bound obtained by varying just the matchings. At $q=3$ page 6 gives a stronger bound.
+
+\hd{What the parameters permit}
+The order $q^2(1+(q+1)(q-1)^2)$ is strictly increasing for $q\ge3$. Only $q=3,4$ fit the 1,300-vertex table. Row permutations and changes of matrix preserve the parameters. The next example is the graph on 2,425 vertices, using the formula on page 3 for the fields of orders five and four.
+
+The supplied files include two representatives each at orders 153 and 736, one at 2,425, and all five complements. The standard-library verifier checks all unordered vertex pairs in each file. For the two 153-vertex graphs it also recovers 57 cliques of size nine per graph and 2,592 uncovered edges. The number of edges lying in exactly 63 four-cliques is 828 in the first graph and 830 in the second.
+\end{document}

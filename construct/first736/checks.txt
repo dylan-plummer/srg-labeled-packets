@@ -1,0 +1,17 @@
+srg736_195_50_52.g6 SHA256 c518f0096e3523df6d39dd8935cb4b9815903bf4ca96a4e49ae17fc54ef97b06
+srg736_540_396_396.g6 SHA256 fdd5ba2f99b44c023bc0e7d73b0666676663eb18df0d8c9b5d4343519bd17935
+SRG (736, 195, 50, 52) pair counts {(1, 50): 71760, (0, 52): 198720}
+SRG (736, 540, 396, 396) pair counts {(0, 396): 71760, (1, 396): 198720}
+GH differences and all labelled adjacencies verified
+16-cliques 196 vertex multiplicities {4: 720, 16: 16} edge multiplicities {4: 1200, 1: 18720, 0: 51840}
+Uncovered edge (0, 144)
+Edges in exactly 300 four-cliques 2428
+twist_195.g6 SHA256 bb9139aa3020104393bdc3db57605df5d1ada0c5dd02d9415738bde63f77749f
+twist_540.g6 SHA256 8861f59c0e0673763023211f3a54d40ae4b3dc81db43130fa119bf5f2f2f56c2
+SRG (736, 195, 50, 52) pair counts {(1, 50): 71760, (0, 52): 198720}
+SRG (736, 540, 396, 396) pair counts {(0, 396): 71760, (1, 396): 198720}
+GH differences and all labelled adjacencies verified
+16-cliques 196 vertex multiplicities {4: 720, 16: 16} edge multiplicities {4: 1200, 1: 18720, 0: 51840}
+Uncovered edge (0, 145)
+Edges in exactly 300 four-cliques 2363
+Ceiling of the lower bound in the proof 3572870545621944620911495827383836793540102435974027565443540324567016392

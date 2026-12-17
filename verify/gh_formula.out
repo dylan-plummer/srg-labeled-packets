@@ -1,0 +1,6 @@
+q=  3 t=  2 order    6: GH over (GF(3),+) True
+q=  4 t=  3 order   12: GH over (GF(4),+) True
+q=  5 t=  4 order   20: GH over (GF(5),+) True
+q=  8 t=  7 order   56: GH over (GF(8),+) True
+q=  9 t=  8 order   72: GH over (GF(9),+) True
+q= 17 t= 16 order  272: GH over (GF(17),+) True

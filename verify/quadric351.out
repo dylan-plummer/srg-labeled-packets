@@ -1,0 +1,6 @@
+quadric: zeros 21 nonisotropic directions 30 totally isotropic plane False
+  (x in X(a,s), |N[x] cap X(a,s)|): [(False, 6), (True, 9)]
+  (Q(d)=0, #directions a with a.d=0): [(False, 9), (True, 12)]
+core parameters (81, {20}, {1}, {6}) ; marked triangles per core vertex [10] per outer vertex [1]
+10 random members: all srg(351,110,37,33): True; isomorphism classes 10
+QUADRIC351 PASS

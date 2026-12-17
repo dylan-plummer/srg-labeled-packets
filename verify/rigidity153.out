@@ -1,0 +1,5 @@
+(a) distinct column pair sums: 21 ; row pair sums: 21
+(b) solutions 720 ; max per r 1 ; max per c 1
+(c) c = identity: solutions (r as image list, eps) [((0, 1, 2, 3, 4, 5), 1)]
+(c) c = interchange of triples: solutions (r as image list, eps) [((0, 5, 2, 3, 4, 1), 2)]
+RIGIDITY153 PASS

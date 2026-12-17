@@ -1,0 +1,15 @@
+q=3 tau=1 B=3 S=grid(2) seed 0: srg(81, 32, 13, 12) True
+q=3 tau=1 B=3 S=grid(2) seed 1: srg(81, 32, 13, 12) True
+q=3 tau=2 B=2 S=W(2) seed 0: srg(153, 56, 19, 21) True
+q=3 tau=2 B=2 S=W(2) seed 1: srg(153, 56, 19, 21) True
+q=4 tau=1 B=4 S=grid(3) seed 0: srg(256, 75, 26, 20) True
+q=4 tau=1 B=4 S=grid(3) seed 1: srg(256, 75, 26, 20) True
+q=4 tau=3 B=2 S=W(3) seed 0: srg(736, 195, 50, 52) True
+q=4 tau=3 B=2 S=W(3) seed 1: srg(736, 195, 50, 52) True
+q=4 tau=3 B=2 S=Q(4,3) seed 0: srg(736, 195, 50, 52) True
+q=4 tau=3 B=2 S=Q(4,3) seed 1: srg(736, 195, 50, 52) True
+q=5 tau=2 B=3 S=H(3,4) seed 0: srg(1225, 264, 63, 55) True
+q=5 tau=2 B=3 S=H(3,4) seed 1: srg(1225, 264, 63, 55) True
+H(3,4): 27 lines, 0 spreads
+2 random members of order 1225: 2 isomorphism classes
+GQ_FAMILY PASS

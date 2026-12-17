@@ -1,0 +1,7 @@
+srg153_56_19_21.g6: clique number 9; 57 cliques of size 9; vertex multiplicities {3: 144, 9: 9}; uncovered edges 2592 = edges between groups: True; edges in exactly 63 four-cliques: 828
+srg153_56_19_21_twist.g6: clique number 9; 57 cliques of size 9; vertex multiplicities {3: 144, 9: 9}; uncovered edges 2592 = edges between groups: True; edges in exactly 63 four-cliques: 830
+srg736_195_50_52.g6: clique number 16; 196 cliques of size 16; vertex multiplicities {4: 720, 16: 16}; uncovered edges 51840 = edges between groups: True; edges in exactly 300 four-cliques: 2428
+srg736_195_50_52_twist.g6: clique number 16; 196 cliques of size 16; vertex multiplicities {4: 720, 16: 16}; uncovered edges 51840 = edges between groups: True; edges in exactly 300 four-cliques: 2363
+srg1225_264_63_55.g6: clique number 25; 157 cliques of size 25; vertex multiplicities {13: 25, 3: 1200}; uncovered edges 120000 = edges between groups: True
+srg1225_264_63_55_twist.g6: clique number 25; 157 cliques of size 25; vertex multiplicities {13: 25, 3: 1200}; uncovered edges 120000 = edges between groups: True
+CLIQUES PASS

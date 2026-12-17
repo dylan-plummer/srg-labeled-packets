@@ -1,0 +1,4 @@
+Round trips and translations passed for 1006 indices
+Identity index 0
+One-change example index 2826749027907
+First asymmetric index 16529940864 last index 722215156269311

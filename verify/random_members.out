@@ -1,0 +1,4 @@
+q=3: 10 members with random bijections, labels and matchings: all (153, 56, 19, 21): True
+q=4: 3 members with random bijections, labels and matchings: all (736, 195, 50, 52): True
+q=3 fixed indexing: 200 random members, 200 isomorphism classes, automorphism group orders {1: 200}
+RANDOM PASS

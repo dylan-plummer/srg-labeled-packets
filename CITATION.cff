@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Strongly regular graphs with parameters (153,56,19,21), (351,110,37,33), (736,195,50,52) and (1225,264,63,55) from labeled packets"
+authors:
+  - family-names: Plummer
+    given-names: Dylan
+    orcid: "https://orcid.org/0000-0002-8901-5369"
+date-released: 2026-12-17
+license: CC-BY-4.0
+repository-code: "https://github.com/dylan-plummer/srg-labeled-packets"

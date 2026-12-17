@@ -1,0 +1,9 @@
+srg351_110_37_33.g6 c05801e197453d409d60fed59570714bf4fe9ede31c587ba9fa7f9d81eec440e
+  Edge types 5691 initial vertex classes 171 stable classes 171
+  Class of vertex 81 [81, 82, 83] classes after individualizing 81 351
+  Full group cyclic of order three.
+srg351_110_37_33_twist.g6 110bf561bf8cc617cef1ef6a7c830057373486ea63034cfcc85bb657ed651a71
+  Edge types 14034 initial vertex classes 327 stable classes 351
+  Class of vertex 81 [81] classes after individualizing 81 351
+  Full group trivial.
+The graphs are nonisomorphic.

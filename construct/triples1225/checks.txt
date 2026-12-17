@@ -1,0 +1,14 @@
+srg1225_264_63_55.g6 5537494e7a2486c61c9fb833c9fa09be26f7a045657951529750ef07c97deffb
+  1225 vertices of degree 264. 161700 edges with 63 common neighbors each.
+  588000 nonedges with 55 common neighbors each. 749700 pairs checked.
+srg1225_960_750_760.g6 9f28af2fdcd70316037597d0efd6c336723d25fd09945eb0f9df22d4dffdd5a3
+  1225 vertices of degree 960. 588000 edges with 750 common neighbors each.
+  161700 nonedges with 760 common neighbors each. 749700 pairs checked.
+Exact complement check passed.
+srg1225_264_63_55_twist.g6 58d9db03c10cfde4cead6567745c1f8b6654ab1f39be1874fd420f50efae523d
+  1225 vertices of degree 264. 161700 edges with 63 common neighbors each.
+  588000 nonedges with 55 common neighbors each. 749700 pairs checked.
+srg1225_960_750_760_twist.g6 0d3b22e323b3e550d415a3e860dc7ef0c8d4eee12b5f1b2c1bdaf109843b3220
+  1225 vertices of degree 960. 588000 edges with 750 common neighbors each.
+  161700 nonedges with 760 common neighbors each. 749700 pairs checked.
+Exact complement check passed.
